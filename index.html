@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B5361'/%3E%3Ccircle cx='12' cy='16' r='5' fill='%232DD4BF'/%3E%3Crect x='18' y='11' width='6' height='10' rx='1.5' fill='%23C26D1F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
 
@@ -1975,7 +1975,7 @@ html[dir="rtl"] #ad-resize-handle {
   border-bottom: 1px solid var(--border) !important;
   padding: 8px 14px !important;
   gap: 10px !important;
-  flex-wrap: nowrap !important;
+  flex-wrap: wrap !important;
 }
 .ad-tabs-grouped {
   display: flex !important;
@@ -2321,6 +2321,252 @@ html[dir="rtl"] #tool-rail {
   .src-head { padding: 12px 14px; }
   .src-body { padding: 12px 14px 16px; }
 }
+
+/* ---- Typography System v32.1: Bilingual FR/AR 6-Step Scale ---- */
+:root {
+  --serif: 'Newsreader', 'Amiri', Georgia, serif;
+  --sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-base: 14px;
+  --t-lg: 18px;
+  --t-xl: 24px;
+  --t-2xl: 30px;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: var(--t-base);
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tabular + lining numerals across all quantitative elements */
+.dos-poi-v, .dos-poi-val, .ruler-val, .ruler-bounds, .rank-table td.num,
+.cmp-table td.num, .m7-kpi-v, .m7-table td, .story-stat, .lp-item-unit,
+.leg-ticks, .commune-val {
+  font-variant-numeric: tabular-nums lining-nums !important;
+}
+
+/* Monospace strictly for technical identifiers */
+.kbd-hint, code, .dq-mono {
+  font-family: var(--mono) !important;
+  font-size: var(--t-xs) !important;
+}
+
+/* Eliminate all < 12px micro-text and enforce the 6-step scale */
+#brand-title.brand-name {
+  font-family: var(--serif) !important;
+  font-size: var(--t-lg) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em !important;
+  font-optical-sizing: auto;
+}
+.ad-tab, .dos-tab-btn, .mdim-chip, .story-btn, .dos-btn {
+  font-size: var(--t-sm) !important;
+}
+#btn-layer-picker, .mode-btn, .scale-btn, #btn-sources, .chip-btn {
+  font-size: var(--t-xs) !important;
+}
+#btn-layer-picker { max-width: 185px !important; }
+.scale-seg, .mode-seg, .tb-utils, .tb-brand { flex-shrink: 0 !important; }
+.scale-btn { padding: 4px 7px !important; }
+.mode-btn { padding: 4px 8px !important; }
+.search-wrap { flex: 0 1 155px !important; min-width: 105px !important; max-width: 165px !important; }
+#search-input { font-size: var(--t-xs) !important; }
+
+/* Story Stepper Typography (no faux-bold!) */
+.story-step-badge {
+  font-size: var(--t-xs) !important;
+  font-weight: 600 !important;
+}
+.story-title {
+  font-family: var(--serif) !important;
+  font-size: var(--t-xl) !important;
+  font-weight: 500 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+.story-stat {
+  font-family: var(--serif) !important;
+  font-size: var(--t-2xl) !important;
+  font-weight: 500 !important;
+  line-height: 1.05 !important;
+  font-optical-sizing: auto;
+}
+.story-stat-lbl {
+  font-size: var(--t-xs) !important;
+  line-height: 1.38 !important;
+}
+.story-desc {
+  font-size: var(--t-base) !important;
+  line-height: 1.52 !important;
+  max-width: 68ch;
+}
+.story-source, .story-explore-link {
+  font-size: var(--t-xs) !important;
+}
+
+/* Territory Dossier Hierarchy (clear label vs KPI value contrast) */
+.dos-name {
+  font-family: var(--serif) !important;
+  font-size: var(--t-xl) !important;
+  font-weight: 500 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.015em !important;
+  font-optical-sizing: auto;
+}
+.dos-meta, .dos-pill, .dos-section-title, .ruler-lbl, .ruler-bounds, .commune-sub {
+  font-size: var(--t-xs) !important;
+}
+.dos-note {
+  font-size: var(--t-base) !important;
+  line-height: 1.5 !important;
+}
+.dos-poi-k, .dos-poi-lbl {
+  font-size: var(--t-xs) !important;
+  font-weight: 500 !important;
+  color: var(--ink-3) !important;
+  line-height: 1.3 !important;
+}
+.dos-poi-v, .dos-poi-val {
+  font-size: var(--t-lg) !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  line-height: 1.2 !important;
+  margin-top: 2px;
+}
+.ruler-val, .commune-name, .commune-val {
+  font-size: var(--t-sm) !important;
+  font-weight: 600 !important;
+}
+
+/* Legend & Editorial Header (floor >= 12px) */
+#leg-title, .leg-title, .disc-btn {
+  font-size: var(--t-xs) !important;
+}
+#leg-source, .leg-source, .leg-unit, .leg-ticks, .claim-sub, .lpp-item-meta, .lpp-scale-hint {
+  font-size: var(--t-xs) !important;
+}
+#ed-title {
+  font-family: var(--serif) !important;
+  font-size: var(--t-xl) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  font-optical-sizing: auto;
+}
+.src-head h2 {
+  font-family: var(--serif) !important;
+  font-size: var(--t-xl) !important;
+  font-weight: 500 !important;
+}
+.src-list li {
+  font-size: var(--t-base) !important;
+  line-height: 1.52 !important;
+}
+.m7-table, .rank-table, .cmp-table {
+  font-size: var(--t-sm) !important;
+}
+
+/* Arabic RTL Typographic Parity */
+html[dir="rtl"] *,
+html[dir="rtl"] #brand-title.brand-name,
+html[dir="rtl"] .dos-name,
+html[dir="rtl"] .story-title {
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] * { letter-spacing: 0 !important; }
+html[dir="rtl"] #search-input { padding-inline-start: 30px !important; padding-inline-end: 58px !important; }
+html[dir="rtl"] .search-kbd { right: auto !important; left: 8px !important; direction: ltr !important; }
+html[dir="rtl"] .search-ico { left: auto !important; right: 10px !important; }
+html[dir="rtl"] #scale-bar, html[dir="rtl"] .scale-bar { direction: ltr !important; }
+html[dir="rtl"] .dos-kpi-val, html[dir="rtl"] .poi-pill-cnt { unicode-bidi: isolate; }
+
+/* Fix H28: Zero horizontal overflow inside #analytics-drawer in split-view (1024x768) */
+#analytics-drawer.split-mode .m7-grid-2 { grid-template-columns: 1fr !important; }
+#analytics-drawer.split-mode .m7-kpis { grid-template-columns: repeat(2, 1fr) !important; }
+#analytics-drawer .m7-card, #analytics-drawer .st-card, #analytics-drawer .fx-card { min-width: 0 !important; max-width: 100% !important; overflow-x: auto !important; }
+#analytics-drawer .ad-body { overflow-x: hidden !important; }
+#analytics-drawer svg { max-width: 100% !important; height: auto; }
+
+html[dir="rtl"] body {
+  line-height: 1.62;
+}
+html[dir="rtl"] #brand-title.brand-name,
+html[dir="rtl"] .story-title,
+html[dir="rtl"] .dos-name,
+html[dir="rtl"] #ed-title,
+html[dir="rtl"] .src-head h2 {
+  font-family: 'Amiri', 'IBM Plex Sans Arabic', serif !important;
+  font-weight: 700 !important;
+  line-height: 1.32 !important;
+}
+html[dir="rtl"] .story-desc,
+html[dir="rtl"] .dos-note,
+html[dir="rtl"] .src-list li {
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+}
+
+@media (max-width: 1280px) and (min-width: 901px) {
+  #brand-title.brand-name { font-size: 16px !important; }
+  #btn-layer-picker { max-width: 160px !important; font-size: var(--t-xs) !important; }
+  .mode-btn, .scale-btn { font-size: var(--t-xs) !important; padding: 4px 7px !important; }
+  .search-wrap { max-width: 135px !important; }
+}
+@media (max-width: 900px) {
+  .story-title { font-size: 21px !important; }
+  .story-stat { font-size: 26px !important; }
+  .mnav-btn { font-size: 11px !important; }
+}
+
+/* ---- v32.2 Stress-Test Hardening (320px, 844x390 Landscape, Mobile Story) ---- */
+@media (max-width: 900px) {
+  body.v32-story-open #dossier-panel {
+    display: none !important;
+  }
+  #story-stepper {
+    max-height: 48vh;
+    overflow-y: auto;
+  }
+  #toast {
+    bottom: 68px !important;
+  }
+}
+@media (max-width: 440px) {
+  #topbar { gap: 5px !important; padding: 0 6px !important; }
+  .tb-layer-wrap { max-width: 84px !important; flex: 0 1 84px !important; }
+  #btn-layer-picker { max-width: 84px !important; padding: 0 6px !important; gap: 4px !important; }
+  .search-wrap { flex: 1 1 70px !important; min-width: 64px !important; max-width: none !important; }
+  .kbd-hint { display: none !important; }
+  #btn-sources { width: 28px !important; height: 28px !important; }
+}
+@media (max-width: 900px) and (max-height: 480px) {
+  #story-stepper {
+    top: 96px !important;
+    bottom: 58px !important;
+    left: 8px !important;
+    right: auto !important;
+    width: min(360px, 48vw) !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+  html[dir="rtl"] #story-stepper {
+    left: auto !important;
+    right: 8px !important;
+  }
+  .story-title { font-size: 17px !important; }
+  .story-stat { font-size: 20px !important; }
+  .story-desc { font-size: 12.5px !important; line-height: 1.4 !important; }
+}
+
+
 
 
 @media (max-width: 1220px) and (min-width: 901px) {
@@ -3598,7 +3844,7 @@ function projectPOIs() {
   if (!projection) return;
   poiXY = new Float32Array(POIS.length * 2);
   for (let i = 0; i < POIS.length; i++) {
-    const pt = projection([POIS[i][0], POIS[i][1]]);
+    const pt = projection([POIS[i][1], POIS[i][0]]);
     poiXY[i * 2] = pt ? pt[0] : -9999;
     poiXY[i * 2 + 1] = pt ? pt[1] : -9999;
   }
@@ -4217,7 +4463,7 @@ function drawCanvasNow() {
     }
   }
   window._activeClusters = [];
-  if ((state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf) && poiXY) {
+  if (!state.dorling && (state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf) && poiXY) {
     const bFilter = state.poiBrand === "ALL" ? -1 : Number(state.poiBrand);
     const minX = (-t.x) / t.k - 14, maxX = (stageW - t.x) / t.k + 14;
     const minY = (-t.y) / t.k - 14, maxY = (stageH - t.y) / t.k + 14;
@@ -4468,7 +4714,7 @@ function drawCanvasNow() {
 
 function hitTestOverlay(screenX, screenY) {
   const t = currentTransform;
-  if ((state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf) && poiXY) {
+  if (!state.dorling && (state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf) && poiXY) {
     const bFilter = state.poiBrand === "ALL" ? -1 : Number(state.poiBrand);
     const flags = [state.showPoiBank, state.showPoiAtm, state.showPoiEp, state.showPoiMf];
     const typeLabels = ["Agence bancaire", "GAB / ATM", "Point d'accès EP", "Microfinance"];
@@ -5075,7 +5321,7 @@ function renderDossier() {
   };
   document.getElementById("btn-share-link").onclick = copyShareLink;
   const pngBtn = document.getElementById("btn-export-dossier-png"); if (pngBtn) pngBtn.onclick = exportDossierPNG;
-  const poiDosBtn = document.getElementById("btn-toggle-pois-dos"); if (poiDosBtn) poiDosBtn.onclick = () => { const on = !(state.showPoiBank || state.showPoiAtm || state.showPoiEp); state.showPoiBank = on; state.showPoiAtm = on; state.showPoiEp = on; document.getElementById("chk-poi-bank").checked = on; document.getElementById("chk-poi-atm").checked = on; document.getElementById("chk-poi-ep").checked = on; updateFilterBadge(); renderMap(); renderDossier(); };
+  const poiDosBtn = document.getElementById("btn-toggle-pois-dos"); if (poiDosBtn) poiDosBtn.onclick = () => { const on = !(state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf); if (on && state.dorling && typeof toggleDorling === "function") toggleDorling(false); state.showPoiBank = on; state.showPoiAtm = on; state.showPoiEp = on; state.showPoiMf = on; ["chk-poi-bank","chk-poi-atm","chk-poi-ep","chk-poi-mf"].forEach(id => { const el = document.getElementById(id); if (el) el.checked = on; }); updateFilterBadge(); renderMap(); renderDossier(); };
 }
 
 // ==================== SURVOL (APERCU LEGER) ====================
@@ -5137,7 +5383,7 @@ function initCurtainDrag() {
     state.curtainPct = Math.max(12, Math.min(88, (clientX / window.innerWidth) * 100));
     updateCurtainClip();
   };
-  handle.addEventListener("mousedown", () => dragging = true);
+  handle.addEventListener("mousedown", (e) => { e.preventDefault(); e.stopPropagation(); dragging = true; });
   window.addEventListener("mousemove", e => onMove(e.clientX));
   window.addEventListener("mouseup", () => dragging = false);
   handle.addEventListener("touchstart", () => dragging = true, { passive: true });
@@ -5157,6 +5403,7 @@ function toggleCurtain(forceOff) {
   document.getElementById("curtain-divider").style.display = state.curtain ? "block" : "none";
   document.getElementById("curtain-handle").style.display = state.curtain ? "flex" : "none";
   document.getElementById("curtain-bar").style.display = state.curtain ? "flex" : "none";
+  if (state.curtain && typeof updateCurtainClip === "function") updateCurtainClip();
   renderMap();
 }
 
@@ -5300,6 +5547,7 @@ function _normCdfPval(t) {
   return s * (a1 + s * (a2 + s * (a3 + s * (a4 + s * a5)))) * Math.exp(-z * z);
 }
 
+function normalCDF(x) { return x >= 0 ? 1 - 0.5 * _normCdfPval(x) : 0.5 * _normCdfPval(-x); }
 function _invMatrix(M) {
   const n = M.length;
   const A = M.map((row, i) => row.concat(Array.from({length: n}, (_, j) => (i === j ? 1 : 0))));
@@ -6884,16 +7132,16 @@ function updateFilterBadge() {
 
 // ==================== VISITE GUIDEE 5 ETAPES ====================
 const TOUR_STEPS = [
-  { sel: "#topbar", title: "Titre-constat et recherche instantanée",
-    text: "Le titre se réécrit selon la couche active pour livrer le constat clé en 5 secondes. Utilisez Ctrl K pour sauter vers une région, une province ou une commune." },
-  { sel: "#legend-card", title: "Légende-histogramme et discrétisation",
-    text: "L'histogramme montre la répartition réelle des territoires. Basculez entre Jenks, Quantiles et Seuils fixes pour vérifier la robustesse de la carte." },
-  { sel: "#btn-layers-popover", title: "Couches POI, Rideau A|B et Dorling",
-    text: "Activez le Rideau A|B pour confronter deux indicateurs sur la même géographie, ou Dorling pour pondérer les surfaces par la population adulte." },
-  { sel: "#dossier-panel", title: "Dossier territorial et communes extrêmes",
-    text: "Cliquez un territoire pour verrouiller sa fiche : réglettes de position face à la médiane nationale, communes les plus vulnérables et comparaison A vs B." },
-  { sel: "#btn-analytics", title: "Nuage de points lié et export CSV",
-    text: "Ouvrez le tiroir analytique pour croiser deux variables avec corrélation r, trier le classement complet et exporter les données en CSV." }
+  { sel: "#topbar", title: "Navigation et recherche rapide",
+    text: "Basculez entre les vues (Récit, Carte, Explorer, Observatoire, Audit), changez d'échelle (Régions, Provinces, Bivarié) et utilisez la recherche (Ctrl K) pour retrouver un territoire." },
+  { sel: "#btn-layer-picker", title: "Choisir un thème à explorer",
+    text: "Ouvrez ce menu pour parcourir et filtrer les thèmes disponibles (accessibilité, réseaux, numérique, pauvreté, genre, démographie) et mettre la carte à jour en un clic." },
+  { sel: "#btn-layers-popover", title: "Points d'accès et modes de carte",
+    text: "Affichez les banques, GAB, établissements de paiement et agences de microfinance sur la carte, ou activez le Rideau comparatif A|B et la vue Dorling." },
+  { sel: "#dossier-panel", title: "Fiche d'un territoire",
+    text: "Cliquez sur un territoire de la carte pour ouvrir sa fiche détaillée, parcourir ses onglets, comparer deux zones ou copier le lien de votre vue." },
+  { sel: "#btn-sources", title: "Sources, langue et affichage",
+    text: "Consultez les sources institutionnelles, passez du français à l'arabe (RTL) et activez le mode sombre selon votre confort de lecture." }
 ];
 let tourIdx = 0;
 
@@ -6910,11 +7158,11 @@ function showTourStep() {
   const el = document.querySelector(st.sel);
   const ring = document.getElementById("tour-ring");
   const card = document.getElementById("tour-card");
-  document.getElementById("tour-step").textContent = `Étape ${tourIdx + 1} / ${TOUR_STEPS.length}`;
+  document.getElementById("tour-step").textContent = state.lang === "ar" ? `الخطوة ${tourIdx + 1} / ${TOUR_STEPS.length}` : `Étape ${tourIdx + 1} / ${TOUR_STEPS.length}`;
   document.getElementById("tour-title").textContent = st.title;
   document.getElementById("tour-text").textContent = st.text;
-  document.getElementById("tour-prev").style.display = tourIdx === 0 ? "none" : "inline-block";
-  document.getElementById("tour-next").textContent = tourIdx === TOUR_STEPS.length - 1 ? "Terminer" : "Suivant";
+  document.getElementById("tour-prev").style.display = tourIdx === 0 ? "none" : "inline-block"; document.getElementById("tour-prev").textContent = state.lang === "ar" ? "السابق" : "Précédent"; document.getElementById("tour-skip").textContent = state.lang === "ar" ? "تخطي" : "Passer";
+  document.getElementById("tour-next").textContent = tourIdx === TOUR_STEPS.length - 1 ? (state.lang === "ar" ? "إنهاء" : "Terminer") : (state.lang === "ar" ? "التالي" : "Suivant");
 
   const rect = el ? el.getBoundingClientRect() : null;
   if (el && rect && rect.width > 0 && rect.height > 0) {
@@ -6946,7 +7194,15 @@ function endTour() {
 
 // ==================== PARTAGE URL HASH & TOAST ====================
 function syncUrlHash() {
-  const h = `#m=${state.mode}&l=${state.mode === "regions" ? state.regLayer : state.provLayer}&s=${state.selectedId}&d=${state.disc}`;
+  const pois = [];
+  if (state.showPoiBank) pois.push("b");
+  if (state.showPoiAtm) pois.push("a");
+  if (state.showPoiEp) pois.push("e");
+  if (state.showPoiMf) pois.push("m");
+  let h = `#m=${state.mode}&l=${state.mode === "regions" ? state.regLayer : state.provLayer}&s=${state.selectedId}&d=${state.disc}`;
+  if (pois.length) h += `&p=${pois.join(",")}`;
+  if (state.theme === "dark") h += `&t=dark`;
+  if (state.lang === "ar") h += `&lang=ar`;
   try { history.replaceState(null, "", h); } catch (e) {}
 }
 function loadUrlHash() {
@@ -6960,6 +7216,15 @@ function loadUrlHash() {
   }
   if (p.get("s")) state.selectedId = p.get("s");
   if (p.get("d") && ["jenks", "quantile", "fixed"].includes(p.get("d"))) state.disc = p.get("d");
+  if (p.get("p")) {
+    const ps = p.get("p").split(",");
+    state.showPoiBank = ps.includes("b");
+    state.showPoiAtm = ps.includes("a");
+    state.showPoiEp = ps.includes("e");
+    state.showPoiMf = ps.includes("m");
+  }
+  if (p.get("t") === "dark") state.theme = "dark";
+  if (p.get("lang") === "ar") state.lang = "ar";
 }
 function copyShareLink() {
   syncUrlHash();
@@ -7309,7 +7574,7 @@ updateScaleBar();
 
 // ==================== v19 MICROFINANCE TOGGLES & POI CLICK-TO-INSPECT ====================
 function hitTestPoi(mx, my) {
-  if (!(state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf) || !poiXY) return -1;
+  if (state.dorling || !(state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf) || !poiXY) return -1;
   const t = currentTransform;
   const wx = (mx - t.x) / t.k, wy = (my - t.y) / t.k;
   const maxD2 = (9.5 / t.k) * (9.5 / t.k);
@@ -8211,7 +8476,11 @@ function renderM7HistoryChart() {
       groups.get(l.group).push(l);
     });
     if (!groups.size) {
-      pickerBody.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-3);font-size:13px;">Aucun indicateur trouvé pour « ${query} ».</div>`;
+      pickerBody.textContent = "";
+      const emptyEl = document.createElement("div");
+      emptyEl.style.cssText = "padding:18px;text-align:center;color:var(--ink-3);font-size:13px;";
+      emptyEl.textContent = (state.lang === "ar" ? "لا توجد مؤشرات مطابقة لـ « " : "Aucun indicateur trouvé pour « ") + String(query || "").slice(0, 80) + " ».";
+      pickerBody.appendChild(emptyEl);
       return;
     }
     let out = "";
@@ -8423,7 +8692,11 @@ function renderM7HistoryChart() {
         el.classList.toggle("active", act);
         el.setAttribute("aria-pressed", String(act));
       });
-      syncExpandLabel();
+      // Hydrate UI controls (.disc-btn, theme, POI pills) from URL hash at boot
+  document.querySelectorAll(".disc-btn").forEach(b => b.classList.toggle("active", b.dataset.disc === state.disc));
+  if (state.theme === "dark" && typeof applyTheme === "function") applyTheme("dark");
+  if (typeof updateFilterBadge === "function") updateFilterBadge();
+  syncExpandLabel();
     }
     syncMobileNavV32();
   }
@@ -8699,6 +8972,14 @@ function renderM7HistoryChart() {
     if (typeof window.renderDossier === "function") window.renderDossier();
   }
 
+  const tourBtn = document.getElementById("btn-tour");
+  if (tourBtn) tourBtn.addEventListener("click", () => {
+    setStoryOpen(false, false);
+    setLayerPickerOpen(false);
+    setSourcesOpen(false);
+    state.v32Workspace = "map";
+  }, true);
+
   const langBtn = document.getElementById("btn-lang");
   if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncV32Language, 40));
 
@@ -8880,7 +9161,1084 @@ function renderM7HistoryChart() {
   });
   renderSourcesModal();
 
+
+  // --- v32.3 UX/UI Bug Fixes (H03 Brand Auto-Layer, H08 Dorling-POI Auto-Exit, H18 Arabic RTL Chrome) ---
+  // 1) H08: Clicking any POI pill while Dorling is active auto-exits Dorling so geographic POIs appear immediately
+  ["qpoi-bank", "qpoi-atm", "qpoi-ep", "qpoi-mf"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", () => {
+      if (state.dorling && (state.showPoiBank || state.showPoiAtm || state.showPoiEp || state.showPoiMf)) {
+        state.dorling = false;
+        const bd = document.getElementById("btn-dorling");
+        if (bd) bd.classList.remove("active");
+        renderMap();
+        if (typeof showToast === "function") {
+          showToast(state.lang === "ar" ? "العودة إلى الخريطة الجغرافية لعرض نقاط الولوج" : "Retour à la carte géographique pour afficher les points d'accès");
+        }
+      }
+    });
+  });
+
+  // 2) H03: Selecting a brand in #poi-brand-sel auto-enables its matching POI category if none of the active layers contain it
+  const brandSelEl = document.getElementById("poi-brand-sel");
+  if (brandSelEl) {
+    brandSelEl.addEventListener("change", () => {
+      if (state.poiBrand === "ALL") return;
+      const bIdx = Number(state.poiBrand);
+      const present = [false, false, false, false];
+      for (let i = 0; i < POIS.length; i++) {
+        if (POIS[i][3] === bIdx) present[POIS[i][2]] = true;
+      }
+      const flags = [state.showPoiBank, state.showPoiAtm, state.showPoiEp, state.showPoiMf];
+      const hasOverlap = present.some((p, k) => p && flags[k]);
+      if (!hasOverlap && present.some(Boolean)) {
+        if (present[0]) state.showPoiBank = true;
+        if (present[1]) state.showPoiAtm = true;
+        if (present[2]) state.showPoiEp = true;
+        if (present[3]) state.showPoiMf = true;
+        [["chk-poi-bank", state.showPoiBank], ["chk-poi-atm", state.showPoiAtm], ["chk-poi-ep", state.showPoiEp], ["chk-poi-mf", state.showPoiMf]].forEach(([id, v]) => {
+          const c = document.getElementById(id); if (c) c.checked = v;
+        });
+        if (state.dorling) {
+          state.dorling = false;
+          const bd = document.getElementById("btn-dorling"); if (bd) bd.classList.remove("active");
+        }
+        updateFilterBadge();
+        renderMap();
+      }
+    });
+  }
+
+  // 3) H18: Full Arabic RTL translation for #layers-popover & #dossier-panel chrome
+  function syncArabicChromeV32() {
+    const isAr = state.lang === "ar";
+    const lpHead = document.querySelector("#layers-popover .pop-head h2");
+    if (lpHead) lpHead.textContent = isAr ? "الطبقات ونقاط الولوج" : "Couches & Points d'accès";
+    const lpTitles = document.querySelectorAll("#layers-popover .pop-group-lbl");
+    if (lpTitles[0]) lpTitles[0].textContent = isAr ? "نقاط الولوج الجغرافية (26 995)" : "Points d'accès géolocalisés (26 995)";
+    if (lpTitles[1]) lpTitles[1].textContent = isAr ? "أنماط القراءة الخرائطية" : "Modes de lecture cartographique";
+    const bCurt = document.getElementById("btn-curtain");
+    if (bCurt) {
+      const sp = bCurt.querySelector("span") || bCurt;
+      if (sp === bCurt) bCurt.textContent = isAr ? "ستار A|B" : "Rideau A|B";
+      else sp.textContent = isAr ? "ستار A|B" : "Rideau A|B";
+    }
+    const bDor = document.getElementById("btn-dorling");
+    if (bDor) {
+      const sp = bDor.querySelector("span") || bDor;
+      if (sp === bDor) bDor.textContent = isAr ? "دورلينغ" : "Dorling";
+      else sp.textContent = isAr ? "دورلينغ" : "Dorling";
+    }
+    // Dossier tabs & action buttons
+    const dosTabMap = isAr
+      ? { synth: "ملخص", ind: "المؤشرات", comm: "الجماعات" }
+      : { synth: "Synthèse", ind: "Indicateurs", comm: "Communes" };
+    document.querySelectorAll("#dossier-panel [data-dostab]").forEach(btn => {
+      const k = btn.dataset.dostab;
+      if (dosTabMap[k]) btn.textContent = dosTabMap[k];
+    });
+    const bCmp = document.getElementById("btn-start-cmp");
+    if (bCmp) bCmp.textContent = isAr ? "مقارنة" : "Comparer";
+    const bPng = document.getElementById("btn-export-dossier-png");
+    if (bPng) bPng.textContent = isAr ? "بطاقة PNG" : "Fiche PNG";
+    const bLink = document.getElementById("btn-share-link");
+    if (bLink) bLink.textContent = isAr ? "رابط" : "Lien";
+  }
+
+  const origRenderDosV32 = window.renderDossier;
+  if (typeof origRenderDosV32 === "function") {
+    window.renderDossier = function() {
+      origRenderDosV32.apply(this, arguments);
+      syncArabicChromeV32();
+  // Sync discretization button & theme if hydrated from URL hash
+  document.querySelectorAll(".disc-btn").forEach(b => b.classList.toggle("active", b.dataset.disc === state.disc));
+  if (state.theme === "dark" && typeof applyTheme === "function") applyTheme("dark");
+
+    };
+  }
+  const langBtnV32 = document.getElementById("btn-lang");
+  if (langBtnV32) {
+    langBtnV32.addEventListener("click", () => setTimeout(syncArabicChromeV32, 35));
+  }
+  syncArabicChromeV32();
+
+  // Keep curtain position aligned on window resize
+  window.addEventListener("resize", () => {
+    if (state.curtain && typeof updateCurtainClip === "function") updateCurtainClip();
+  });
+
+  document.querySelectorAll(".disc-btn").forEach(b => b.classList.toggle("active", b.dataset.disc === state.disc));
+  if (state.theme === "dark" && typeof applyTheme === "function") applyTheme("dark");
+  if (typeof updateFilterBadge === "function") updateFilterBadge();
   syncExpandLabel();
+})();
+
+
+// ==================== v32.4 COMPLETE MOROCCAN INSTITUTIONAL ARABIC ENGINE (BAM / HCP) ====================
+(function initArabicProV32() {
+  const AR_REGIONS = {
+    "TTA": "طنجة - تطوان - الحسيمة",
+    "OR":  "الشرق",
+    "FM":  "فاس - مكناس",
+    "RSK": "الرباط - سلا - القنيطرة",
+    "BMK": "بني ملال - خنيفرة",
+    "CS":  "الدار البيضاء - سطات",
+    "MS":  "مراكش - آسفي",
+    "DT":  "درعة - تافيلالت",
+    "SM":  "سوس - ماسة",
+    "GON": "كلميم - واد نون",
+    "LSH": "العيون - الساقية الحمراء",
+    "DOD": "الداخلة - وادي الذهب"
+  };
+
+  const AR_PROVINCES = {
+    "1511": "طنجة - أصيلة", "1571": "تطوان", "1331": "العرائش", "1151": "شفشاون",
+    "4281": "القنيطرة", "4481": "سيدي قاسم", "1051": "الحسيمة", "3531": "تاونات",
+    "3561": "تازة", "4441": "سلا", "4421": "الرباط", "4501": "الصخيرات - تمارة",
+    "4291": "الخميسات", "3231": "فاس", "6111": "بنسليمان", "6461": "سطات",
+    "5311": "خريبكة", "3061": "مكناس", "3271": "إفران", "5301": "خنيفرة",
+    "8201": "الرشيدية", "5091": "بني ملال", "5081": "أزيلال", "6181": "الجديدة",
+    "7431": "آسفي", "7211": "الصويرة", "7351": "مراكش", "7191": "قلعة السراغنة",
+    "9001": "أكادير إداوتنان", "9541": "تارودانت", "8401": "ورزازات", "9551": "طاطا",
+    "9581": "تيزنيت", "10261": "كلميم", "2381": "الناظور", "2251": "فكيك",
+    "10521": "طانطان", "11321": "العيون", "2167": "الدريوش", "7161": "شيشاوة",
+    "7041": "الحوز", "2275": "جرادة", "2533": "تاوريرت", "2411": "وجدة - أنجاد",
+    "2113": "بركان", "1227": "الفحص - أنجرة", "6141": "الدار البيضاء", "6355": "مديونة",
+    "6371": "المحمدية", "6385": "النواصر", "9273": "إنزكان - آيت ملول", "9163": "شتوكة آيت باها",
+    "8587": "زاكورة", "3591": "مولاي يعقوب", "3131": "بولمان", "3451": "صفرو",
+    "3171": "الحاجب", "11121": "بوجدور", "10071": "آسا - الزاك", "12066": "أوسرد",
+    "12391": "وادي الذهب", "11537": "طرفاية", "1405": "وزان", "11221": "السمارة",
+    "2265": "جرسيف", "7585": "اليوسفية", "6467": "سيدي بنور", "6117": "برشيد",
+    "4491": "سيدي سليمان", "5255": "الفقيه بن صالح", "7427": "الرحامنة", "8577": "تنغير",
+    "8363": "ميدلت", "10473": "سيدي إفني", "1573": "المضيق - الفنيدق"
+  };
+
+  const AR_ARCH = {
+    1: "أقطاب حضرية مجهزة",
+    2: "أقاليم قروية وسيطة",
+    3: "نمو شبه حضري والجنوب",
+    4: "تراجع قروي"
+  };
+
+  const AR_GROUPS = {
+    "Accessibilité réelle": "الولوج الجغرافي الفعلي",
+    "Accès réel au cash": "الولوج الفعلي للسيولة",
+    "Pauvreté et vulnérabilité": "الفقر والهشاشة الاجتماعية",
+    "Genre et travail": "النوع الاجتماعي وسوق الشغل",
+    "Enclavement physique": "العزلة المجالية والطرق",
+    "Démographie et territoires": "الديموغرافيا والمجال الترابي",
+    "Éducation et équipement": "التعليم والتجهيزات الأساسية",
+    "Numérique & TIC": "الرقمنة وتكنولوجيا المعلومات",
+    "Banque et crédit": "الشبكة البنكية والقروض",
+    "Paiements et TPE": "مؤسسات الأداء وأجهزة الدفع",
+    "Entreprises et social": "المقاولات والحماية الاجتماعية",
+    "Genre et coopératives": "النوع الاجتماعي والتعاونيات",
+    "Démographie": "الديموغرافيا"
+  };
+
+  const AR_LAYERS = {
+    // 25 Province layers
+    pctGt5km: {
+      label: "المجال الترابي على مسافة تفوق 5 كلم عن نقطة سيولة",
+      unit: "% من المساحة",
+      claim: "الوسيط الإقليمي يبلغ 62,7% من المساحة على بعد يفوق 5 كلم عن أقرب نقطة سيولة",
+      sub: "حساب هندسي مباشر اعتماداً على 26 995 نقطة ولوج مادية موثقة ومضلعات الأقاليم الـ 75",
+      source: "حساب الأطلس v31 على 26 995 نقطة ولوج (بنك المغرب / مؤسسات الأداء / GAB / التمويل الأصغر)"
+    },
+    medDistKm: {
+      label: "المسافة الوسيطة إلى أقرب نقطة سيولة",
+      unit: "كلم (مسافة مباشرة)",
+      claim: "المسافة الوسيطة: 0,2 كلم بالدار البيضاء مقابل أكثر من 40 كلم بالأقاليم الجنوبية",
+      sub: "المسافة الإقليدية الوسيطة بين كل نقطة داخل الإقليم وأقرب نقطة ولوج للسيولة",
+      source: "حساب الأطلس v31 على 26 995 نقطة ولوج مادية"
+    },
+    popPerBkGab: {
+      label: "الضغط الديموغرافي — نسمة لكل وكالة أو شباك",
+      unit: "نسمة / نقطة",
+      claim: "الوسيط الوطني يبلغ 7 603 نسمة لكل وكالة بنكية أو شباك أوتوماتيكي موثق",
+      sub: "سكان الإحصاء العام 2024 مقسومين على مجموع الوكالات البنكية والشبابيك الأوتوماتيكية بالإقليم",
+      source: "الإحصاء العام 2024 و6 838 وكالة وشباكاً موثقاً"
+    },
+    poiPer100km2: {
+      label: "الكثافة المجالية (نقاط الولوج / 100 كلم²)",
+      unit: "نقطة / 100 كلم²",
+      claim: "الدار البيضاء تتركز بها 1 751 نقطة سيولة لكل 100 كلم² مقابل أقل من 0,3 بالجنوب",
+      sub: "مجموع الشبكات الأربع (بنوك، شبابيك، مؤسسات أداء، تمويل أصغر) بالنسبة للمساحة الفعلية للإقليم",
+      source: "حساب الأطلس v31 على 26 995 نقطة ولوج مادية"
+    },
+    cashDens: {
+      label: "كثافة الولوج للسيولة (بنوك + شبابيك + مؤسسات أداء)",
+      unit: "نقطة / 10 آلاف نسمة",
+      claim: "الرباط تسجل 13,9 نقطة لكل 10 آلاف نسمة، أي 5,5 أضعاف مولاي يعقوب (2,5)",
+      sub: "مجموع الوكالات البنكية والشبابيك ومؤسسات الأداء لكل 10 000 نسمة (ارتباط r = -0,64 مع القروية)",
+      source: "الأطلس (100% وكالات بنك المغرب ومصادر رسمية) والإحصاء العام 2024"
+    },
+    epShare: {
+      label: "حصة مؤسسات الأداء من نقاط الولوج للسيولة",
+      unit: "% من نقاط السيولة",
+      claim: "في الأقاليم القروية الأقل تغطية بنكية، تؤمن مؤسسات الأداء حتى 88% من الولوج للسيولة",
+      sub: "نسبة وكالات ومندوبي مؤسسات الأداء ضمن مجموع النقاط المادية (بنوك + شبابيك + مؤسسات أداء)",
+      source: "الأطلس (10 شبكات أداء) ومديرية الإشراف البنكي 2025"
+    },
+    povH: {
+      label: "الفقر متعدد الأبعاد 2024 (معدل H)",
+      unit: "% من السكان",
+      claim: "الفقر متعدد الأبعاد يبلغ 24,1% في فكيك و21,1% في تاونات مقابل معدل وطني 6,75%",
+      sub: "نسبة انتشار الفقر متعدد الأبعاد حسب الإقليم والعمالة (المندوبية السامية للتخطيط 2024)",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024 (75 إقليماً)"
+    },
+    analphFem: {
+      label: "الأمية لدى النساء (15 سنة فأكثر)",
+      unit: "% من النساء 15+",
+      claim: "59,1% نسبة الأمية لدى النساء في تاونات مقابل 16,8% في الرباط",
+      sub: "معدل الأمية لدى النساء البالغات 15 سنة فأكثر حسب الإقليم (المتوسط الوطني 36,2%)",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    distRoute: {
+      label: "متوسط المسافة إلى الطريق المعبدة",
+      unit: "كلم (متوسط)",
+      claim: "الأسر في فكيك تبعد بمتوسط 11,1 كلم عن الطريق المعبدة مقابل أقل من 0,5 كلم بالمراكز الحضرية",
+      sub: "متوسط المسافة الفاصلة بين المساكن القروية وأقرب طريق معبدة حسب الإقليم",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    actFem: {
+      label: "معدل النشاط الاقتصادي للنساء (15+)",
+      unit: "% من النساء 15+",
+      claim: "تفاوت مجالي حاد في مشاركة النساء في سوق الشغل بين الأقطاب الحضرية والمجالات القروية",
+      sub: "نسبة النساء النشيطات ضمن مجموع النساء البالغات 15 سنة فأكثر حسب الإقليم",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    indepPct: {
+      label: "المشتغلون لحسابهم الخاص والقطاع غير المهيكل",
+      unit: "% من النشيطين المشتغلين",
+      claim: "هيمنة العمل المستقل غير المهيكل في الأقاليم القروية تحدّ من الولوج للقرض البنكي الكلاسيكي",
+      sub: "حصة المستقلين والمساعدين العائليين من مجموع السكان النشيطين المشتغلين",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    chom: {
+      label: "معدل البطالة (15 سنة فأكثر)",
+      unit: "% من السكان النشيطين",
+      claim: "تباينات إقليمية واضحة في معدل البطالة بين الأقاليم الشرقية والجنوبية والأقطاب الساحلية",
+      sub: "نسبة العاطلين ضمن السكان النشيطين البالغين 15 سنة فأكثر",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    g10: {
+      label: "النمو الديموغرافي العشري 2014–2024",
+      unit: "% خلال 10 سنوات",
+      claim: "تراجع سكاني في الأقاليم القروية الداخلية مقابل نمو سريع في الضواحي الحضرية والأقاليم الجنوبية",
+      sub: "التغير النسبي لعدد السكان بين إحصاء 2014 وإحصاء 2024",
+      source: "المندوبية السامية للتخطيط — إحصاءا 2014 و2024"
+    },
+    pctRur: {
+      label: "نسبة السكان القرويين",
+      unit: "% من السكان",
+      claim: "أكثر من 80% من السكان يعيشون بالوسط القروي في تاونات وأزيلال وشيشاوة",
+      sub: "حصة السكان القاطنين بالوسط القروي من مجموع سكان الإقليم (2024)",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    analph15: {
+      label: "معدل الأمية الإجمالي (15 سنة فأكثر)",
+      unit: "% من السكان 15+",
+      claim: "الفجوة الترابية في الأمية تتقاطع مباشرة مع صعوبة استخدام الخدمات المالية الرقمية",
+      sub: "نسبة الأمية الإجمالية لدى السكان البالغين 15 سنة فأكثر",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    salPct: {
+      label: "حصة الأجراء (القطاعان المهيكل وغير المهيكل)",
+      unit: "% من النشيطين المشتغلين",
+      claim: "ارتفاع نسبة الأجراء في المحور الساحلي يرفع تلقائياً معدل توطين الأجور والاستبنك",
+      sub: "نسبة الأجراء من مجموع السكان النشيطين المشتغلين",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    privEau: {
+      label: "الحرمان من الولوج للماء الصالح للشرب",
+      unit: "% من الأسر",
+      claim: "الأقاليم الجبلية والقروية تسجل أعلى معدلات الحرمان من الربط بشبكة الماء",
+      sub: "نسبة الأسر التي تعاني من الحرمان من الولوج الميسر للماء الصالح للشرب",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    dPovH: {
+      label: "تطور الفقر متعدد الأبعاد 2014–2024",
+      unit: "نقطة مئوية",
+      claim: "تراجع وطني ملموس للفقر متعدد الأبعاد خلال العقد الأخير مع استمرار جيوب هشاشة قروية",
+      sub: "الفارق بالنقط المئوية في معدل الفقر متعدد الأبعاد بين 2014 و2024",
+      source: "المندوبية السامية للتخطيط — 2014 و2024"
+    },
+    sansEtude: {
+      label: "بدون أي مستوى دراسي",
+      unit: "% من السكان",
+      claim: "ارتفاع نسبة السكان دون مستوى دراسي في الأقاليم القروية يضاعف الحاجة للوساطة القريبة",
+      sub: "نسبة السكان الذين لم يلجوا أي مستوى تعليمي",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    scol611: {
+      label: "تمدرس الأطفال 6–11 سنة (2023–2024)",
+      unit: "% من الأطفال 6–11 سنة",
+      claim: "تعميم شبه تام للتمدرس الابتدائي مع فوارق طفيفة في بعض الجماعات الجبلية المعزولة",
+      sub: "نسبة تمدرس الأطفال الذين تتراوح أعمارهم بين 6 و11 سنة",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    elecPct: {
+      label: "ربط الأسر بشبكة الكهرباء",
+      unit: "% من الأسر",
+      claim: "تغطية كهربائية شبه شاملة تفوق 95% في جل أقاليم المملكة",
+      sub: "نسبة الأسر المرتبطة بشبكة الكهرباء العمومية",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    assainPct: {
+      label: "الربط بشبكة التطهير السائل العمومية",
+      unit: "% من الأسر",
+      claim: "فجوة تجهيزية واضحة في شبكة التطهير السائل بين العمالات الحضرية والأقاليم القروية",
+      sub: "نسبة الأسر المرتبطة بشبكة التطهير السائل العمومية",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    salPub: {
+      label: "أجراء القطاع العام",
+      unit: "% من النشيطين المشتغلين",
+      claim: "ارتفاع حصة الوظيفة العمومية في الأقاليم الجنوبية يفسّر ارتفاع معدلات الولوج البنكي بها",
+      sub: "نسبة العاملين بالقطاع العمومي من مجموع النشيطين المشتغلين",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    logRurPct: {
+      label: "حصة المساكن من النمط القروي",
+      unit: "% من الأسر",
+      claim: "انتشار السكن القروي المتفرق يرفع كلفة نشر الشبكة البنكية المادية",
+      sub: "نسبة الأسر القاطنة في مساكن من النمط القروي",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    },
+    arch: {
+      label: "التصنيف الترابي (4 أنماط K-Means)",
+      unit: "نمط ترابي",
+      claim: "أربعة أنماط ترابية مميزة تلخص خريطة الإدماج المالي والتنمية المجالية بالمغرب",
+      sub: "تصنيف إحصائي للأقاليم الـ 75 إلى 4 مجموعات متجانسة وفق الولوج، القروية، الفقر والنوع",
+      source: "تحليل عنقودي للأطلس على بيانات بنك المغرب والمندوبية السامية للتخطيط"
+    },
+
+    // 16 Region layers
+    internetPct: {
+      label: "استخدام الإنترنت لدى 15 سنة فأكثر (إحصاء 2024)",
+      unit: "% من السكان 15+",
+      claim: "الداخلة (83,6%) والعيون (75,3%) تتقدمان بفارق واضح على درعة - تافيلالت (51,5%)",
+      sub: "نسبة السكان البالغين 15 سنة فأكثر مستخدمي الإنترنت (المعدل الوطني 59,6%، القروي 40,4% مقابل الحضري 70,2%)",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024 · 12 جهة"
+    },
+    partBranchShare: {
+      label: "وكالات التمويل التشاركي (الحصة %)",
+      unit: "% من الشبكة (210 وكالة)",
+      claim: "64% من وكالات التمويل التشاركي الـ 210 تتركز في الدار البيضاء والرباط وفاس - مكناس",
+      sub: "التوزيع الجهوي للوكالات والنوافذ التشاركية (الجهات الخمس الأخرى مجتمعة تمثل 7%)",
+      source: "بنك المغرب — مديرية الإشراف البنكي 2025"
+    },
+    credPerAdult: {
+      label: "القروض البنكية لكل بالغ (15+)",
+      unit: "درهم / بالغ 15+",
+      claim: "درعة - تافيلالت تتلقى قروضاً بنكية أقل بـ 10 مرات لكل بالغ مقارنة بالدار البيضاء - سطات",
+      sub: "جاري القروض البنكية مقسوماً على السكان البالغين 15 سنة فأكثر (بنك المغرب 2025، الإحصاء 2024)",
+      source: "بنك المغرب 2025 والمندوبية السامية للتخطيط 2024"
+    },
+    adultsPerBr: {
+      label: "عدد البالغين لكل وكالة بنكية",
+      unit: "بالغ 15+ / وكالة",
+      claim: "7 870 بالغاً لكل وكالة في درعة - تافيلالت مقابل 3 460 في جهة الشرق",
+      sub: "العبء الديموغرافي لكل شباك بنكي محلي (توطين بنك المغرب 2025)",
+      source: "بنك المغرب 2025 والمندوبية السامية للتخطيط 2024"
+    },
+    brDelta25: {
+      label: "الرصيد الصافي للوكالات البنكية 2024–2025",
+      unit: "وكالات (صافي)",
+      claim: "إغلاق صافي لـ 151 وكالة بنكية سنة 2025، منها -53 في جهة الدار البيضاء - سطات",
+      sub: "التغير الصافي للشبابيك البنكية بين نهاية 2024 ونهاية 2025 (29 افتتاحاً مقابل 180 إغلاقاً)",
+      source: "بنك المغرب — التوطين البنكي 2025"
+    },
+    kling: {
+      label: "المؤشر المركب للعجز المالي (Kling)",
+      unit: "معيار z",
+      claim: "المؤشر المركب يضع درعة - تافيلالت (+1,24) في القطب المقابل للدار البيضاء - سطات (-1,03)",
+      sub: "توليفة معيارية لـ 4 مؤشرات: الولوج البنكي، القروية، الفقر والنوع الاجتماعي",
+      source: "حساب الأطلس على بيانات بنك المغرب 2025 والإحصاء 2024"
+    },
+    dcRatio: {
+      label: "نسبة الودائع إلى القروض",
+      unit: "مرة (×)",
+      claim: "جهة الشرق تعبئ 4,75 درهم من الودائع مقابل كل 1 درهم من القروض الموزعة محلياً",
+      sub: "عدم التماثل الجهوي بين تعبئة الادخار وتوزيع التمويل البنكي",
+      source: "بنك المغرب 2025"
+    },
+    epShare25: {
+      label: "حصة شبكة مؤسسات الأداء",
+      unit: "% من 34 337 نقطة",
+      claim: "جهة الدار البيضاء - سطات تستحوذ على 27% من مجموع 34 337 نقطة أداء بالمملكة",
+      sub: "التوزيع الجهوي لوكالات ومندوبي مؤسسات الأداء (نهاية 2025)",
+      source: "بنك المغرب — مديرية الإشراف البنكي 2025"
+    },
+    tpeShare25: {
+      label: "حصة أجهزة الأداء الإلكتروني للتجار (أعلى 6 جهات)",
+      unit: "% من 81 259 جهازاً",
+      claim: "ست جهات تستقطب 90% من أجهزة الأداء الإلكتروني (TPE) لدى التجار بالمغرب",
+      sub: "الحصة الجهوية لحضيرة أجهزة الأداء المنشورة من طرف بنك المغرب",
+      source: "بنك المغرب — مديرية الإشراف البنكي 2025"
+    },
+    mrePerAdult: {
+      label: "تحويلات مغاربة العالم عبر مؤسسات الأداء لكل بالغ",
+      unit: "درهم / بالغ 15+",
+      claim: "تركز قوي لتحويلات مغاربة العالم عبر مؤسسات الأداء في الشرق وسوس وبني ملال",
+      sub: "متوسط التحويلات السنوية عبر مؤسسات الأداء بالنسبة لعدد البالغين بالجهة",
+      source: "بنك المغرب — مديرية الإشراف البنكي 2025"
+    },
+    ompicPer100k: {
+      label: "إحداث المقاولات (OMPIC 2025)",
+      unit: "لكل 100 ألف بالغ",
+      claim: "تفاوت جهوي حاد في دينامية إحداث المقاولات المسجلة لدى المكتب المغربي للملكية الصناعية",
+      sub: "عدد المقاولات المحدثة سنة 2025 لكل 100 000 بالغ حسب الجهة",
+      source: "المكتب المغربي للملكية الصناعية والتجارية (OMPIC) 2025"
+    },
+    amoTad24: {
+      label: "التغطية الصحية الإجبارية «أمو تضامن»",
+      unit: "% من سكان الجهة",
+      claim: "ارتفاع نسبة المستفيدين من «أمو تضامن» في الجهات ذات الطابع القروي والهشاشة الاجتماعية",
+      sub: "حصة السكان المستفيدين من نظام التأمين الإجباري الأساسي عن المرض «أمو تضامن»",
+      source: "الصندوق الوطني للضمان الاجتماعي 2024"
+    },
+    savFemPct: {
+      label: "حصة النساء من حسابات الادخار",
+      unit: "% من حسابات الادخار",
+      claim: "مشاركة النساء في حسابات الادخار تظل دون حصتهن الديموغرافية في جل الجهات",
+      sub: "نسبة حسابات الادخار المفتوحة باسم نساء من مجموع الحسابات الجهوية",
+      source: "بنك المغرب — مديرية الإشراف البنكي 2025"
+    },
+    parityGap: {
+      label: "فجوة الادخار النسائي مقارنة بالوزن الديموغرافي",
+      unit: "نقطة مئوية",
+      claim: "فجوة سلبية مستمرة بين حصة النساء من البالغين وحصتهن من حسابات الادخار",
+      sub: "الفارق بالنقط المئوية بين حصة النساء في حسابات الادخار وحصتهن الديموغرافية 15+",
+      source: "بنك المغرب 2025 والمندوبية السامية للتخطيط 2024"
+    },
+    coopsPer100k: {
+      label: "كثافة التعاونيات (مكتب تنمية التعاون)",
+      unit: "لكل 100 ألف بالغ",
+      claim: "كثافة تعاونية مرتفعة بالجهات الجنوبية والشرقية ودرعة - تافيلالت",
+      sub: "عدد التعاونيات المسجلة لكل 100 000 بالغ حسب الجهة",
+      source: "مكتب تنمية التعاون (ODCO)"
+    },
+    ruralPct: {
+      label: "نسبة السكان القرويين (جهوياً)",
+      unit: "% من السكان 2024",
+      claim: "درعة - تافيلالت وبني ملال - خنيفرة تسجلان أعلى نسب القروية على الصعيد الوطني",
+      sub: "نسبة السكان القرويين بالجهة حسب الإحصاء العام للسكان والسكنى 2024",
+      source: "المندوبية السامية للتخطيط — الإحصاء العام 2024"
+    }
+  };
+
+  const AR_TOUR = [
+    {
+      title: "التنقل والبحث السريع",
+      text: "تنقل بين الفضاءات (السرد، الخريطة، استكشاف، المرصد، التدقيق)، بدّل المقياس الجغرافي، واستخدم شريط البحث (Ctrl K) للوصول السريع إلى أي جهة أو إقليم."
+    },
+    {
+      title: "اختيار محور للاستكشاف",
+      text: "افتح هذه القائمة لتصفح وتصفية المحاور المتاحة (الولوج، الشبكات، الرقمي، الفقر، النوع، الديموغرافيا) وتحديث الخريطة بنقرة واحدة."
+    },
+    {
+      title: "نقاط الولوج وأنماط الخريطة",
+      text: "اعرض الوكالات البنكية والشبابيك ومؤسسات الأداء والتمويل الأصغر على الخريطة، أو فعّل ستار المقارنة A|B وخريطة دورلينغ."
+    },
+    {
+      title: "بطاقة المجال الترابي",
+      text: "انقر على أي إقليم أو جهة على الخريطة لفتح بطاقته المفصلة، تصفح التبويبات، مقارنة إقليمين، أو نسخ رابط العرض."
+    },
+    {
+      title: "المصادر واللغة وطريقة العرض",
+      text: "اطلع على المصادر المؤسساتية، بدّل بين العربية والفرنسية (RTL)، وفعّل الوضع الليلي لراحة القراءة."
+    }
+  ];
+
+  // Helpers
+  function arName(code, fallback) {
+    if (state.lang !== "ar") return fallback;
+    return AR_PROVINCES[String(code)] || AR_REGIONS[String(code)] || fallback;
+  }
+  function arLayer(layerDef) {
+    if (!layerDef || state.lang !== "ar") return layerDef;
+    const tr = AR_LAYERS[layerDef.id];
+    if (!tr) return layerDef;
+    return Object.assign({}, layerDef, {
+      label: tr.label,
+      unit: tr.unit,
+      group: AR_GROUPS[layerDef.group] || layerDef.group,
+      claim: tr.claim,
+      sub: tr.sub,
+      source: tr.source
+    });
+  }
+  window._arName = arName;
+  window._arLayer = arLayer;
+
+  // Store original French texts of static Filter Rail & Analytics elements once
+  const _frCache = new WeakMap();
+  function setBiText(el, arTxt, frFallback) {
+    if (!el) return;
+    if (!_frCache.has(el)) _frCache.set(el, frFallback !== undefined ? frFallback : el.textContent);
+    el.textContent = state.lang === "ar" ? arTxt : _frCache.get(el);
+  }
+  function setBiLabelWithCheckbox(labelEl, arTxt) {
+    if (!labelEl) return;
+    const nodes = [...labelEl.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+    const target = nodes[nodes.length - 1];
+    if (!target) return;
+    if (!_frCache.has(target)) _frCache.set(target, target.textContent);
+    target.textContent = state.lang === "ar" ? (" " + arTxt) : _frCache.get(target);
+  }
+
+  // Wrap updateEditorialHeader for full Arabic headlines & subtitles
+  if (typeof window.updateEditorialHeader === "function") {
+    const _origHdr = window.updateEditorialHeader;
+    window.updateEditorialHeader = function(layerDef) {
+      if (state.lang !== "ar") return _origHdr(layerDef);
+      const titleEl = document.getElementById("claim-title");
+      const subEl = document.getElementById("claim-sub");
+      if (state.mode === "bivariate") {
+        const lx = arLayer(getLayerDef("provinces", state.bivarX));
+        const ly = arLayer(getLayerDef("provinces", state.bivarY));
+        if (titleEl) titleEl.textContent = `تقاطع مؤشرين : ${lx.label} × ${ly.label}`;
+        if (subEl) subEl.textContent = "توزيع الأقاليم الـ 75 حسب الأثلاث الدنيا والوسطى والعليا (الإحصاء العام 2024)";
+      } else if (state.curtain && state.mode === "provinces") {
+        const lL = arLayer(getLayerDef("provinces", state.curtainLeft));
+        const lR = arLayer(getLayerDef("provinces", state.curtainRight));
+        if (titleEl) titleEl.textContent = `مقارنة مباشرة : ${lL.label} | ${lR.label}`;
+        if (subEl) subEl.textContent = "اسحب الستار العمودي على الخريطة لمقارنة التوزيعين المجاليين مباشرة";
+      } else {
+        const ld = arLayer(layerDef);
+        if (titleEl) titleEl.textContent = ld.claim;
+        if (subEl) subEl.textContent = ld.sub;
+      }
+    };
+  }
+
+  // Wrap renderLegend for full Arabic legend title, unit, source, discretization & N/P badge
+  if (typeof window.renderLegend === "function") {
+    const _origLeg = window.renderLegend;
+    window.renderLegend = function(layerDef, scale) {
+      _origLeg(layerDef, scale);
+      const isAr = state.lang === "ar";
+      const ld = arLayer(layerDef);
+      const isReg = state.mode === "regions";
+      const lt = document.getElementById("leg-title");
+      if (lt) lt.textContent = isAr
+        ? (isReg ? "توزيع الجهات الـ 12" : "توزيع الأقاليم الـ 75")
+        : `Distribution des ${isReg ? "12 régions" : "75 provinces"}`;
+      const lu = document.getElementById("leg-unit");
+      if (lu) lu.textContent = ld.unit;
+      const ls = document.getElementById("leg-source");
+      if (ls) ls.textContent = isAr ? `المصدر : ${ld.source}` : `Source : ${ld.source}`;
+      // Discretization buttons
+      const discAr = { jenks: "جينكس", quantile: "شرائح", fixed: "عتبات" };
+      const discFr = { jenks: "Jenks", quantile: "Quantiles", fixed: "Seuils" };
+      document.querySelectorAll(".disc-btn").forEach(b => {
+        const k = b.dataset.disc;
+        b.textContent = isAr ? (discAr[k] || b.textContent) : (discFr[k] || b.textContent);
+      });
+      const np = document.getElementById("np-badge");
+      if (np) {
+        const sw = np.querySelector(".np-swatch");
+        np.innerHTML = "";
+        if (sw) np.appendChild(sw);
+        np.appendChild(document.createTextNode(isAr ? "غير متوفر" : "N/P"));
+      }
+      // Translate histogram median label inside #hist-svg
+      if (isAr) {
+        document.querySelectorAll("#hist-svg text").forEach(t => {
+          if (t.textContent && t.textContent.includes("méd.")) {
+            t.textContent = t.textContent.replace("méd.", "الوسيط");
+          }
+        });
+      }
+    };
+  }
+
+  // Wrap renderDossier to translate territory names, KPI labels, section titles & Compare mode
+  function translateDossierDom() {
+    const dos = document.getElementById("dossier-panel");
+    if (!dos) return;
+    const isAr = state.lang === "ar";
+    if (!isAr) return;
+
+    // 1) Main territory name
+    const nameEl = dos.querySelector(".dos-name");
+    if (nameEl) {
+      const code = state.selectedId;
+      if (AR_PROVINCES[String(code)]) nameEl.textContent = AR_PROVINCES[String(code)];
+      else if (AR_REGIONS[String(code)]) nameEl.textContent = AR_REGIONS[String(code)];
+    }
+
+    // 2) Subtitle (Région ..., hab., sur 10 ans)
+    const subEl = dos.querySelector(".dos-meta, .dos-sub");
+    if (subEl) {
+      let s = subEl.textContent;
+      Object.entries(AR_REGIONS).forEach(([rc, arR]) => {
+        const regObj = REG_MAP.get(rc);
+        if (regObj && s.includes(regObj.name)) s = s.replace(regObj.name, arR);
+      });
+      s = s.replace("Région officielle", "جهة إدارية")
+           .replace("Région ", "جهة ")
+           .replace(" hab.", " نسمة")
+           .replace("sur 10 ans", "خلال 10 سنوات")
+           .replace("rural)", "قروي)");
+      subEl.textContent = s;
+    }
+
+    // 3) Archetype pill
+    dos.querySelectorAll(".dos-pill, .dos-arch, .arch-pill, .dos-badge").forEach(el => {
+      let t = el.textContent;
+      t = t.replace("Pôles urbains équipés", AR_ARCH[1])
+           .replace("Intermédiaires ruraux", AR_ARCH[2])
+           .replace("Boom périurbain et Sud", AR_ARCH[3])
+           .replace("Décrochage rural", AR_ARCH[4])
+           .replace("Pauvreté rang", "ترتيب الفقر")
+           .replace("Rang crédit/adulte", "رتبة القروض لكل بالغ");
+      el.textContent = t;
+    });
+
+    // 4) Section titles, KPI labels, buttons, Compare mode
+    const exactMap = {
+      "Accessibilité réelle (26 995 POI)": "الولوج الجغرافي الفعلي (26 995 نقطة)",
+      "Points géolocalisés recensés": "نقاط الولوج الجغرافية المرصودة",
+      "Position face à la médiane nationale": "التموقع مقارنة بالوسيط الوطني",
+      "Communes les plus vulnérables": "الجماعات الترابية الأكثر هشاشة",
+      "Indicateurs détaillés": "المؤشرات التفصيلية",
+      "> 5 km cash": "أكثر من 5 كلم عن السيولة",
+      "Dist. médiane": "المسافة الوسيطة",
+      "Hab. / Bq+GAB": "نسمة / وكالة+شباك",
+      "POI / 100 km²": "نقطة / 100 كلم²",
+      "Agences": "وكالات",
+      "GAB": "شبابيك",
+      "EP": "مؤسسات أداء",
+      "Microfin.": "تمويل أصغر",
+      "Voir carte": "عرض على الخريطة",
+      "Masquer": "إخفاء",
+      "Comparer": "مقارنة",
+      "Fiche PNG": "بطاقة PNG",
+      "Lien": "رابط",
+      "Inverser A ↔ B": "عكس أ ↔ ب",
+      "Quitter": "إنهاء",
+      "Comparateur A vs B": "مقارنة إقليمين (أ مقابل ب)",
+      "Cliquez une autre province sur la carte ou choisissez-la": "انقر على إقليم آخر في الخريطة أو اختره من القائمة",
+      "Numérique, ODCO & Finance participative": "الرقمنة والتعاونيات والتمويل التشاركي",
+      "Coopératives": "التعاونيات",
+      "Coop. féminines": "تعاونيات نسائية",
+      "Fin. particip.": "التمويل التشاركي",
+      "Internet 15+": "الإنترنت 15+",
+      "Indicateur": "المؤشر",
+      "Annuler": "إلغاء",
+      "Fermer le dossier": "إغلاق الملف",
+      "Pauvreté H 2024": "الفقر متعدد الأبعاد 2024",
+      "Analph. femmes 15+": "أمية النساء 15+",
+      "Activité femmes 15+": "نشاط النساء 15+",
+      "Distance route": "المسافة للطريق",
+      "Indépendants": "المشتغلون لحسابهم",
+      "Chômage": "البطالة",
+      "Chômage 15+": "البطالة 15+",
+      "Retour au dossier": "العودة للملف",
+      "Quitter le comparateur": "إنهاء المقارنة",
+      "Fermer le dossier": "إغلاق الملف",
+      "Croissance 14-24": "النمو 14-24",
+      "Crédit / adulte": "القروض لكل بالغ",
+      "Adultes / agence": "البالغون لكل وكالة",
+      "Solde agences 2025": "الرصيد الصافي 2025",
+      "Ratio Dépôts/Crédits": "الودائع / القروض",
+      "OMPIC / 100k ad.": "المقاولات / 100 ألف",
+      "Femmes épargne": "النساء في الادخار",
+      "Ruralité": "نسبة القروية",
+      "Fermer le dossier province": "إغلاق الملف"
+    };
+    dos.querySelectorAll("span, div, button, h3, h4, p").forEach(el => {
+      if (el.children.length > 0) return;
+      const raw = el.textContent.trim();
+      if (exactMap[raw]) {
+        el.textContent = exactMap[raw];
+        return;
+      }
+      // Translate layer labels inside rulers / indicators tab
+      for (const [lid, tr] of Object.entries(AR_LAYERS)) {
+        const baseL = PROV_LAYERS.find(x => x.id === lid) || REG_LAYERS.find(x => x.id === lid);
+        if (baseL && raw === baseL.label) {
+          el.textContent = tr.label;
+          return;
+        }
+      }
+      // Translate "A : Province" / "B : Province"
+      if (/^[AB]\s*:/.test(raw)) {
+        const parts = raw.split(":");
+        const pName = parts.slice(1).join(":").trim();
+        for (const [c, arN] of Object.entries(AR_PROVINCES)) {
+          const p = PROV_MAP.get(c);
+          if (p && p.name === pName) { el.textContent = `${parts[0].trim() === "A" ? "أ" : "ب"} : ${arN}`; return; }
+        }
+      }
+      // Translate "méd." / "rang" / "km²" / "hab."
+      if (/méd\.|km²|\bkm\b|hab\./.test(raw)) {
+        el.textContent = raw
+          .replace(/\bméd\./g, "الوسيط")
+          .replace(/\bkm²/g, "كلم²")
+          .replace(/\bkm\b/g, "كلم")
+          .replace(/\bhab\./g, "نسمة");
+      }
+    });
+    // 5) Translate any <select> options inside Compare mode dossier
+    dos.querySelectorAll("select option").forEach(opt => {
+      if (AR_PROVINCES[opt.value]) opt.textContent = AR_PROVINCES[opt.value];
+      else if (AR_REGIONS[opt.value]) opt.textContent = AR_REGIONS[opt.value];
+    });
+    // 5b) Clear any residual French phrase in region note when in Arabic mode
+    dos.querySelectorAll(".dos-note, .dos-narrative, p").forEach(p => {
+      if (p.children.length === 0 && /analphabétisme|crédit|agences|ménages|dépendance/i.test(p.textContent)) {
+        const regName = AR_REGIONS[String(state.selectedId)] || "";
+        p.textContent = regName
+          ? `ملخص إقليمي لجهة ${regName} استناداً إلى معطيات بنك المغرب (2025) والإحصاء العام للسكان والسكنى (2024).`
+          : "ملخص إحصائي للجهة استناداً إلى معطيات بنك المغرب والمندوبية السامية للتخطيط.";
+      }
+    });
+    // 6) Translate Compare mode labels inside #dossier-panel
+    dos.querySelectorAll("th, td, label").forEach(el => {
+      if (el.children.length > 0) return;
+      const raw = el.textContent.trim();
+      if (exactMap[raw]) { el.textContent = exactMap[raw]; return; }
+      for (const [lid, tr] of Object.entries(AR_LAYERS)) {
+        const baseL = PROV_LAYERS.find(x => x.id === lid) || REG_LAYERS.find(x => x.id === lid);
+        if (baseL && raw === baseL.label) { el.textContent = tr.label; return; }
+      }
+    });
+  }
+
+  // Full Arabic sync for ALL static & dynamic panels
+  function syncFullArabicV32() {
+    const isAr = state.lang === "ar";
+
+    // 1) Topbar & Layer Picker button
+    const lpBtnLbl = document.getElementById("layer-picker-label") || document.getElementById("lpp-current-label") || document.getElementById("lpp-btn-label");
+    if (lpBtnLbl) {
+      const ld = arLayer(getActiveLayerDef());
+      if (ld) lpBtnLbl.textContent = ld.label;
+    }
+
+    // 2) POI Quick Pills in #layers-popover
+    const poiLabels = isAr
+      ? { "qpoi-bank": "الوكالات البنكية", "qpoi-atm": "الشبابيك", "qpoi-ep": "مؤسسات الأداء", "qpoi-mf": "التمويل الأصغر" }
+      : { "qpoi-bank": "Banques", "qpoi-atm": "GAB", "qpoi-ep": "EP", "qpoi-mf": "Microfin." };
+    Object.entries(poiLabels).forEach(([id, txt]) => {
+      const sp = document.querySelector(`#${id} .poi-pill-lbl`);
+      if (sp) sp.textContent = txt;
+    });
+
+    // 3) #layers-popover headers & mode buttons
+    setBiText(document.querySelector("#layers-popover .pop-head h2"), "الطبقات ونقاط الولوج", "Couches & Points d'accès");
+    const grpLbls = document.querySelectorAll("#layers-popover .pop-group-lbl");
+    setBiText(grpLbls[0], "نقاط الولوج الجغرافية (26 995)", "Points d'accès géolocalisés (26 995)");
+    setBiText(grpLbls[1], "أنماط القراءة الخرائطية", "Modes de lecture cartographique");
+    setBiText(document.getElementById("btn-curtain"), "ستار المقارنة A|B", "Rideau A|B");
+    setBiText(document.getElementById("btn-dorling"), "خريطة دورلينغ", "Dorling");
+
+    // 4) #filter-rail (100% translated)
+    setBiText(document.querySelector("#filter-rail .rail-head h2"), "تصفية متعددة المستويات", "Filtres hiérarchiques");
+    setBiText(document.getElementById("btn-reset-filters"), "إعادة الضبط", "Réinitialiser");
+    setBiText(document.querySelector("#filter-rail .flt-sublbl"), "5 مجالات ترابية نموذجية", "5 territoires emblématiques commentés");
+    const fltStepsAr = [
+      "المقياس والمجال الترابي",
+      "المجال والمؤشر",
+      "النمط والعتبات الإقليمية",
+      "الطبقات الميدانية والتعليقات",
+      "نقاط الولوج الجغرافية (26 995)"
+    ];
+    document.querySelectorAll("#filter-rail .flt-lvl > span").forEach((sp, i) => {
+      const num = sp.querySelector(".step-num");
+      const txtNode = [...sp.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (txtNode && fltStepsAr[i]) {
+        if (!_frCache.has(txtNode)) _frCache.set(txtNode, txtNode.textContent);
+        txtNode.textContent = isAr ? (" " + fltStepsAr[i]) : _frCache.get(txtNode);
+      }
+    });
+    const regOpt0 = document.querySelector("#region-filter-sel option[value='ALL']");
+    setBiText(regOpt0, "جميع الجهات الـ 12", "Toutes les 12 régions");
+    document.querySelectorAll("#region-filter-sel option").forEach(opt => {
+      if (opt.value !== "ALL" && AR_REGIONS[opt.value]) {
+        const regObj = REG_MAP.get(opt.value);
+        opt.textContent = isAr ? AR_REGIONS[opt.value] : (regObj ? regObj.name : opt.value);
+      }
+    });
+    const sliderHeads = document.querySelectorAll("#filter-rail .slider-head > span");
+    setBiText(sliderHeads[0], "الحد الأدنى للفقر متعدد الأبعاد 2024", "Pauvreté H 2024 minimale");
+    setBiText(sliderHeads[1], "الحد الأدنى لنسبة السكان القرويين", "Part rurale minimale");
+
+    setBiLabelWithCheckbox(document.getElementById("chk-callouts")?.parentElement, "التعليقات المباشرة للقيم القصوى");
+    setBiLabelWithCheckbox(document.getElementById("chk-roads")?.parentElement, "17 محوراً طرقياً مقاساً (مدة التنقل)");
+    setBiLabelWithCheckbox(document.getElementById("chk-basins")?.parentElement, "15 حوضاً للاقتصاد الحقيقي");
+    setBiLabelWithCheckbox(document.getElementById("chk-dams")?.parentElement, "9 أحواض مائية وسدود (14 دجنبر 2026)");
+    setBiLabelWithCheckbox(document.getElementById("chk-locs")?.parentElement, "مراكز قروية ونقاط ضغط ميداني");
+
+    setBiLabelWithCheckbox(document.getElementById("chk-poi-bank")?.parentElement, "الوكالات البنكية (5 542 · 100% بنك المغرب · 23 بنكاً)");
+    setBiLabelWithCheckbox(document.getElementById("chk-poi-atm")?.parentElement, "الشبابيك الأوتوماتيكية الموثقة (1 296 · 75 إقليماً)");
+    setBiLabelWithCheckbox(document.getElementById("chk-poi-ep")?.parentElement, "مؤسسات الأداء : 10 شبكات (19 365 نقطة)");
+    setBiLabelWithCheckbox(document.getElementById("chk-poi-mf")?.parentElement, "التمويل الأصغر : 10 جمعيات (792 وكالة)");
+
+    const brOpt0 = document.querySelector("#poi-brand-sel option[value='ALL']");
+    setBiText(brOpt0, "جميع العلامات التجارية (26 995)", "Toutes les enseignes (26 995)");
+    setBiText(document.querySelector("#filter-rail .flt-note"),
+      "95,4% مصادر رسمية وموثقة. انقر على أي نقطة في الخريطة لمعاينة رمز الشباك ومصدره.",
+      "95,4 % de sources officielles/vérifiées. Cliquez un point sur la carte pour inspecter son code guichet et sa source.");
+
+    // 5) #layer-picker-panel items, group headers, #layer-list, #preset-grid, #arch-chips, #layer-select
+    const labelToAr = new Map();
+    const unitToAr = new Map();
+    [...PROV_LAYERS, ...REG_LAYERS].forEach(l => {
+      if (AR_LAYERS[l.id]) {
+        labelToAr.set(l.label, AR_LAYERS[l.id].label);
+        unitToAr.set(l.unit, AR_LAYERS[l.id].unit);
+      }
+    });
+    const presetAr = {
+      "Fracture bancaire": "الفجوة البنكية",
+      "Décrochage rural": "التراجع القروي",
+      "Écart femmes": "فجوة النوع الاجتماعي",
+      "Enclavement routier": "العزلة الطرقية",
+      "Boom périurbain": "النمو شبه الحضري",
+      "Pôles urbains équipés": AR_ARCH[1],
+      "Intermédiaires ruraux": AR_ARCH[2],
+      "Boom périurbain et Sud": AR_ARCH[3]
+    };
+    // Translate #curtain-bar labels reversibly
+    setBiText(document.querySelector("#curtain-bar .curt-lbl"), "ستار المقارنة A|B :", "Rideau A|B :");
+    const cSides = document.querySelectorAll("#curtain-bar .curt-side");
+    setBiText(cSides[0], "يمين", "Gauche");
+    setBiText(cSides[1], "يسار", "Droite");
+
+    // Translate #layer-select, #curtain-left-sel, #curtain-right-sel, #bivar-x-sel, #bivar-y-sel reversibly
+    document.querySelectorAll("#quick-layer-sel option, #layer-select option, #curtain-left-sel option, #curtain-right-sel option, #bivar-x-sel option, #bivar-y-sel option").forEach(o => {
+      const baseL = PROV_LAYERS.find(x => x.id === o.value) || REG_LAYERS.find(x => x.id === o.value);
+      if (!baseL) return;
+      o.textContent = (isAr && AR_LAYERS[o.value]) ? AR_LAYERS[o.value].label : baseL.label;
+    });
+
+    // Translate #layer-list, #preset-grid, #arch-chips, #cases-grid reversibly using _frCache
+    document.querySelectorAll("#layer-list *, #preset-grid button, #arch-chips button, #cases-grid button").forEach(el => {
+      if (el.children.length > 0) return;
+      if (!_frCache.has(el)) {
+        const initRaw = el.textContent.trim();
+        if (!/[\u0600-\u06FF]/.test(initRaw)) _frCache.set(el, el.textContent);
+      }
+      const origFr = (_frCache.get(el) || el.textContent).trim();
+      if (!isAr) {
+        if (_frCache.has(el)) el.textContent = _frCache.get(el);
+        return;
+      }
+      if (AR_GROUPS[origFr]) { el.textContent = AR_GROUPS[origFr]; return; }
+      if (labelToAr.has(origFr)) { el.textContent = labelToAr.get(origFr); return; }
+      if (presetAr[origFr]) { el.textContent = presetAr[origFr]; return; }
+      for (const [c, arN] of Object.entries(AR_PROVINCES)) {
+        const p = PROV_MAP.get(c);
+        if (p && origFr.startsWith(p.name)) { el.textContent = origFr.replace(p.name, arN); return; }
+      }
+      for (const [rc, arR] of Object.entries(AR_REGIONS)) {
+        const r = REG_MAP.get(rc);
+        if (r && origFr.startsWith(r.name)) { el.textContent = origFr.replace(r.name, arR); return; }
+      }
+    });
+
+    // Restore/translate #poi-brand-sel GAB multi-banques (OSM) label
+    document.querySelectorAll("#poi-brand-sel option").forEach(o => {
+      if (o.value === "ALL") return;
+      if (!_frCache.has(o) && !/[\u0600-\u06FF]/.test(o.textContent)) _frCache.set(o, o.textContent);
+      const fr = _frCache.get(o) || o.textContent;
+      if (isAr && fr.includes("GAB multi-banques")) {
+        o.textContent = fr.replace("GAB multi-banques", "شبابيك متعددة البنوك");
+      } else if (!isAr && _frCache.has(o)) {
+        o.textContent = fr;
+      }
+    });
+
+    if (isAr) {
+      // Translate #lpp-body group headers & items regardless of class/data-attr
+      document.querySelectorAll("#lpp-body *").forEach(el => {
+        if (el.children.length > 0) return;
+        const raw = el.textContent.trim();
+        if (AR_GROUPS[raw]) { el.textContent = AR_GROUPS[raw]; return; }
+        if (labelToAr.has(raw)) { el.textContent = labelToAr.get(raw); return; }
+        if (unitToAr.has(raw)) { el.textContent = unitToAr.get(raw); return; }
+      });
+      // Translate hidden #layer-select options (keeps topbar text clean)
+      document.querySelectorAll("#layer-select option").forEach(o => {
+        if (AR_LAYERS[o.value]) o.textContent = AR_LAYERS[o.value].label;
+      });
+      // Translate #layer-list, #preset-grid, #arch-chips, #cases-grid inside #filter-rail
+      document.querySelectorAll("#layer-list .layer-item, #layer-list .layer-grp-hdr, #preset-grid button, #arch-chips button, #cases-grid button").forEach(el => {
+        const raw = el.textContent.trim();
+        if (AR_GROUPS[raw]) { el.textContent = AR_GROUPS[raw]; return; }
+        if (labelToAr.has(raw)) { el.textContent = labelToAr.get(raw); return; }
+        if (presetAr[raw]) { el.textContent = presetAr[raw]; return; }
+        for (const [c, arN] of Object.entries(AR_PROVINCES)) {
+          const p = PROV_MAP.get(c);
+          if (p && raw.startsWith(p.name)) { el.textContent = raw.replace(p.name, arN); return; }
+        }
+        for (const [rc, arR] of Object.entries(AR_REGIONS)) {
+          const r = REG_MAP.get(rc);
+          if (r && raw.startsWith(r.name)) { el.textContent = raw.replace(r.name, arR); return; }
+        }
+      });
+    }
+
+    // 6) #analytics-drawer tabs, buttons & Audit search
+    const adTabAr = {
+      scatter: "سحابة نقطية", trajectory: "المسارات 14-24", ranking: "الترتيب وCSV",
+      stats: "الإحصاءات", simulator: "محاكي الدعم المباشر", findex: "فيندكس 2025",
+      macro7: "الأبعاد الـ 7", quality: "جودة البيانات", method: "المنهجية"
+    };
+    const adTabFr = {
+      scatter: "Nuage lié", trajectory: "Trajectoires 14-24", ranking: "Classement CSV",
+      stats: "Statistiques", simulator: "Simulateur ASD", findex: "Findex 2025",
+      macro7: "7 Dimensions", quality: "Qualité des données", method: "Méthodologie"
+    };
+    document.querySelectorAll("#analytics-drawer .ad-tab").forEach(b => {
+      const k = b.dataset.tab;
+      if (adTabAr[k]) b.textContent = isAr ? adTabAr[k] : adTabFr[k];
+    });
+    const stPaneAr = { overview: "نظرة عامة", desc: "وصف إحصائي", pca: "تحليل المكونات", tests: "اختبارات وارتباطات", ols: "انحدار OLS" };
+    const stPaneFr = { overview: "Vue d'ensemble", desc: "Descriptif", pca: "ACP", tests: "Tests & Corrélations", ols: "Régression OLS" };
+    document.querySelectorAll("[data-stpane]").forEach(b => {
+      const k = b.dataset.stpane;
+      if (stPaneAr[k]) b.textContent = isAr ? stPaneAr[k] : stPaneFr[k];
+    });
+    const expBtn = document.getElementById("btn-analytics-expand");
+    if (expBtn) {
+      const isSplit = document.getElementById("analytics-drawer")?.classList.contains("split-mode");
+      expBtn.textContent = isAr ? (isSplit ? "ملء الشاشة" : "عرض مقسم") : (isSplit ? "Plein écran" : "Vue scindée");
+    }
+    const csvBtn = document.getElementById("btn-export-csv");
+    setBiText(csvBtn, "تصدير CSV", "Exporter CSV");
+    const dqSearch = document.getElementById("dq-search");
+    if (dqSearch) dqSearch.placeholder = isAr ? "ابحث عن إقليم…" : "Rechercher une province…";
+
+    // 7) #poi-inspector action buttons
+    setBiText(document.getElementById("pi-btn-prov"), "ملف الإقليم", "Dossier province");
+    setBiText(document.getElementById("pi-btn-copy"), "نسخ الإحداثيات", "Copier GPS");
+    setBiText(document.getElementById("pi-btn-gmaps"), "خرائط غوغل", "Google Maps");
+
+    // 8) #curtain-bar & #bivar-legend
+    setBiText(document.getElementById("curtain-close-btn"), "إغلاق الستار", "Fermer");
+
+
+    // 9) Guided Tour steps
+    if (typeof TOUR_STEPS !== "undefined") {
+      if (!window._TOUR_FR_BACKUP) window._TOUR_FR_BACKUP = TOUR_STEPS.map(s => ({ title: s.title, text: s.text }));
+      TOUR_STEPS.forEach((s, i) => {
+        if (isAr && AR_TOUR[i]) { s.title = AR_TOUR[i].title; s.text = AR_TOUR[i].text; }
+        else if (!isAr && window._TOUR_FR_BACKUP[i]) { s.title = window._TOUR_FR_BACKUP[i].title; s.text = window._TOUR_FR_BACKUP[i].text; }
+      });
+    }
+    setBiText(document.getElementById("tour-skip"), "تخطي", "Passer");
+    setBiText(document.getElementById("tour-next"), "التالي", "Suivant");
+
+    // 10) Re-render editorial header, legend & dossier in active language
+    if (typeof updateEditorialHeader === "function") updateEditorialHeader(getActiveLayerDef());
+    if (typeof renderLegend === "function") {
+      const ld = getActiveLayerDef();
+      const sc = state.mode === "bivariate" ? buildBivariateScale() : getCachedScale(state.mode, ld);
+      renderLegend(ld, sc);
+    }
+    translateDossierDom();
+    if (typeof scheduleDraw === 'function') scheduleDraw();
+  }
+
+  // Wrap renderDossier & applyLanguage & layer picker open so Arabic ALWAYS stays synchronized
+  if (typeof window.renderDossier === "function") {
+    const _origRD = window.renderDossier;
+    window.renderDossier = function() {
+      _origRD.apply(this, arguments);
+      translateDossierDom();
+    };
+  }
+  if (typeof window.populateSelects === "function") {
+    const _origPS = window.populateSelects;
+    window.populateSelects = function() {
+      _origPS.apply(this, arguments);
+      if (state.lang === "ar") setTimeout(syncFullArabicV32, 0);
+    };
+  }
+  document.querySelectorAll(".scale-btn").forEach(b => {
+    b.addEventListener("click", () => { if (state.lang === "ar") setTimeout(syncFullArabicV32, 40); });
+  });
+  const _bc = document.getElementById("btn-curtain");
+  if (_bc) _bc.addEventListener("click", () => { if (state.lang === "ar") setTimeout(syncFullArabicV32, 40); });
+
+  if (typeof window.applyLanguage === "function") {
+    const _origAL = window.applyLanguage;
+    window.applyLanguage = function() {
+      _origAL.apply(this, arguments);
+      setTimeout(syncFullArabicV32, 75);
+    };
+  }
+  const lppBtnEl = document.getElementById("btn-layer-picker");
+  if (lppBtnEl) lppBtnEl.addEventListener("click", () => setTimeout(syncFullArabicV32, 25));
+  const lppSearchEl = document.getElementById("lpp-search");
+  if (lppSearchEl) lppSearchEl.addEventListener("input", () => setTimeout(syncFullArabicV32, 15));
+
+  // Translate hover-tip dynamically via MutationObserver when in Arabic
+  const hTip = document.getElementById("hover-tip");
+  if (hTip) {
+    new MutationObserver(() => {
+      if (state.lang !== "ar") return;
+      hTip.querySelectorAll("*").forEach(el => {
+        if (el.children.length > 0) return;
+        const txt = el.textContent.trim();
+        if (txt === "Cliquez pour ouvrir le dossier complet") el.textContent = "انقر لفتح الملف الترابي الكامل";
+        else {
+          for (const [c, arN] of Object.entries(AR_PROVINCES)) {
+            const p = PROV_MAP.get(c);
+            if (p && txt === p.name) { el.textContent = arN; return; }
+          }
+          for (const [rc, arR] of Object.entries(AR_REGIONS)) {
+            const r = REG_MAP.get(rc);
+            if (r && txt === r.name) { el.textContent = arR; return; }
+          }
+        }
+      });
+    }).observe(hTip, { childList: true, subtree: true });
+  }
+
+  // Allow searching by Arabic province/region name in #search-input
+  const sInp = document.getElementById("search-input");
+  const sRes = document.getElementById("search-results");
+  if (sInp && sRes) {
+    sInp.addEventListener("input", () => {
+      const q = sInp.value.trim();
+      if (!q || !/[\u0600-\u06FF]/.test(q)) return;
+      const hits = [];
+      for (const [code, arN] of Object.entries(AR_PROVINCES)) {
+        if (arN.includes(q)) hits.push({ type: "province", code, label: arN, sub: "إقليم / عمالة" });
+      }
+      for (const [code, arR] of Object.entries(AR_REGIONS)) {
+        if (arR.includes(q)) hits.push({ type: "region", code, label: arR, sub: "جهة" });
+      }
+      if (!hits.length) return;
+      sRes.innerHTML = "";
+      hits.slice(0, 8).forEach(h => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sr-item";
+        b.innerHTML = `<span>${h.label}</span><small>${h.sub}</small>`;
+        b.onclick = () => {
+          sRes.style.display = "none";
+          sInp.value = "";
+          if (h.type === "region" && state.mode !== "regions") { state.mode = "regions"; updateScaleButtons(); }
+          if (h.type === "province" && state.mode === "regions") { state.mode = "provinces"; updateScaleButtons(); }
+          selectTerritory(h.code);
+          renderMap();
+        };
+        sRes.appendChild(b);
+      });
+      sRes.style.display = "block";
+    });
+  }
+
+  // Initial sync if booted in Arabic via URL hash
+  if (state.lang === "ar") setTimeout(syncFullArabicV32, 60);
 })();
 
 </script>
