@@ -2138,7 +2138,7 @@ html[dir="rtl"] #tool-rail {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    z-index: 155;
+    z-index: 38;
   }
   #mobile-dim-chips::-webkit-scrollbar { display: none; }
   .mdim-chip {
@@ -2485,6 +2485,163 @@ html[dir="rtl"] .search-kbd { right: auto !important; left: 8px !important; dire
 html[dir="rtl"] .search-ico { left: auto !important; right: 10px !important; }
 html[dir="rtl"] #scale-bar, html[dir="rtl"] .scale-bar { direction: ltr !important; }
 html[dir="rtl"] .dos-kpi-val, html[dir="rtl"] .poi-pill-cnt { unicode-bidi: isolate; }
+
+
+/* v32.5 Mobile UX/UI fixes (M06 Layer Picker overflow + M07 >=44px touch targets) */
+@media (max-width: 900px) {
+  #layer-picker-panel {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100vh - var(--topbar-h) - 84px) !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .lpp-head, .lpp-body, .lpp-grid, .lpp-item {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .lpp-search { min-width: 0 !important; }
+  .lpp-body { overflow-x: hidden !important; }
+  #layers-popover .poi-pill,
+  #layers-popover #btn-curtain,
+  #layers-popover #btn-dorling {
+    min-height: 44px !important;
+    padding: 8px 10px !important;
+  }
+  .mdim-chip {
+    min-height: 36px !important;
+    padding: 0 12px !important;
+  }
+  #sources-close {
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+  /* Mobile Wave 2 Fixes (M22, M23, M24, M26, Dossier top clipping) */
+  #editorial-header {
+    top: 98px !important;
+    left: 10px !important;
+    right: 58px !important;
+    max-width: none !important;
+    padding: 8px 10px !important;
+  }
+  html[dir="rtl"] #editorial-header {
+    left: 58px !important;
+    right: 10px !important;
+  }
+  #tool-rail {
+    top: 98px !important;
+  }
+  #layers-popover, #filter-rail {
+    top: 98px !important;
+    max-height: calc(100dvh - 166px) !important;
+    z-index: 62 !important;
+  }
+  #dossier-panel {
+    z-index: 58 !important;
+  }
+  #dossier-panel.sheet-expanded {
+    height: calc(100dvh - 110px) !important;
+    max-height: calc(100dvh - 110px) !important;
+  }
+  #dossier-panel.mobile-sheet-hidden {
+    display: none !important;
+  }
+  /* M22: Compact Scale Switcher docked cleanly inside #mobile-dim-chips */
+  #mobile-dim-chips .scale-seg {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    gap: 2px;
+    padding: 2px !important;
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill) !important;
+    margin-inline-end: 4px;
+  }
+  #mobile-dim-chips .scale-seg .scale-btn {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+    border-radius: var(--radius-pill) !important;
+    white-space: nowrap;
+  }
+  /* M23: Legend inside mobile sheet always crisp & interactive */
+  #dossier-panel.sheet-expanded #legend-card.mobile-visible {
+    display: block !important;
+    margin-top: 8px;
+    padding: 8px 10px !important;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 8px !important;
+    background: var(--paper) !important;
+  }
+  #legend-card .disc-btn {
+    min-height: 34px !important;
+    padding: 4px 8px !important;
+  }
+  /* S021: Prevent iOS Safari auto-zoom on mobile text/search inputs */
+  #search-input, #lpp-search, #dq-search,
+  #analytics-drawer input[type="search"], #analytics-drawer input[type="text"],
+  #filter-rail input[type="text"] {
+    font-size: 16px !important;
+  }
+  /* S025: Comfortable touch target for mobile Dossier close button */
+  #btn-close-dossier, #btn-exit-cmp {
+    min-width: 36px !important;
+    min-height: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+  /* S027: Scroll containment on all mobile overlays */
+  #dossier-panel, #analytics-drawer, #analytics-drawer .ad-body,
+  #layer-picker-panel, #lpp-body, #filter-rail, #layers-popover, #sources-modal {
+    overscroll-behavior: contain !important;
+  }
+  /* S064-S066: Zero horizontal overflow inside #analytics-drawer .ad-body on Stats & Trajectories */
+  #analytics-drawer .ad-body {
+    padding: 10px 10px 24px !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+  #analytics-drawer .ad-body > *,
+  #analytics-drawer .st-pane,
+  #analytics-drawer .st-subbar,
+  #analytics-drawer .st-card,
+  #analytics-drawer .st-grid,
+  #analytics-drawer #tab-stats,
+  #analytics-drawer #tab-trajectories,
+  #analytics-drawer #traj-wrap {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #analytics-drawer .st-subbar {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+  #analytics-drawer #tab-stats, #analytics-drawer #tab-trajectories {
+    overflow-x: hidden !important;
+  }
+  #analytics-drawer .st-card, #analytics-drawer #traj-wrap {
+    overflow-x: auto !important;
+  }
+}
+/* S007: Fix 901px-1140px breakpoint cliff (#topbar 48px overflow) */
+@media (max-width: 1140px) and (min-width: 901px) {
+  #topbar { gap: 4px !important; padding: 0 6px !important; }
+  .tb-divider, .kbd-hint, .tb-brand .brand-sub { display: none !important; }
+  #brand-title.brand-name { font-size: 13.5px !important; max-width: 115px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #btn-layer-picker { max-width: 112px !important; padding: 0 6px !important; font-size: 11px !important; }
+  .mode-btn, .scale-btn { font-size: 10.5px !important; padding: 3px 5px !important; }
+  .search-wrap { max-width: 96px !important; flex: 0 1 96px !important; }
+  #btn-sources, #btn-tour, #btn-theme { width: 32px !important; min-width: 32px !important; padding: 0 !important; }
+  #btn-lang { padding: 0 6px !important; font-size: 11px !important; }
+}
+/* S098: Minimum readable badge font-size >= 10px */
+#layers-badge { font-size: 10px !important; }
 
 /* Fix H28: Zero horizontal overflow inside #analytics-drawer in split-view (1024x768) */
 #analytics-drawer.split-mode .m7-grid-2 { grid-template-columns: 1fr !important; }
@@ -4641,14 +4798,24 @@ function drawCanvasNow() {
     const lL = getLayerDef("provinces", state.curtainLeft);
     const lR = getLayerDef("provinces", state.curtainRight);
     const splitX = (state.curtainPct / 100) * stageW;
-    const tagY = window.innerWidth <= 900 ? 118 : 22;
+    const isMobCurt = window.innerWidth <= 900;
+    const tagY = isMobCurt ? 152 : 22;
     ctx.font = "600 11px 'IBM Plex Sans', sans-serif";
-    const tL = "◀ " + lL.label;
-    const tR = lR.label + " ▶";
-    const wL = ctx.measureText(tL).width + 16;
-    const wR = ctx.measureText(tR).width + 16;
-    const xL = Math.max(12, splitX - wL - 10);
-    const xR = Math.min(stageW - wR - 12, splitX + 10);
+    const _fitCurt = (txt, maxW) => {
+      if (ctx.measureText(txt).width + 16 <= maxW) return txt;
+      let s = txt;
+      while (s.length > 5 && ctx.measureText(s + "…").width + 16 > maxW) s = s.slice(0, -1);
+      return s + "…";
+    };
+    const rightBound = isMobCurt ? (stageW - 60) : (stageW - 12);
+    const maxWL = Math.max(76, splitX - 18);
+    const maxWR = Math.max(76, rightBound - splitX - 10);
+    const tL = _fitCurt("◀ " + lL.label, maxWL);
+    const tR = _fitCurt(lR.label + " ▶", maxWR);
+    const wL = Math.min(maxWL, ctx.measureText(tL).width + 16);
+    const wR = Math.min(maxWR, ctx.measureText(tR).width + 16);
+    const xL = Math.max(10, splitX - wL - 8);
+    const xR = Math.min(rightBound - wR, splitX + 8);
     ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
     ctx.beginPath(); ctx.roundRect(xL, tagY, wL, 24, 3); ctx.fill();
     ctx.beginPath(); ctx.roundRect(xR, tagY, wR, 24, 3); ctx.fill();
@@ -4814,12 +4981,17 @@ function hitTest(screenX, screenY) {
   }
 
   const items = isReg ? regPaths : provPaths;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  let _hitCode = null;
   for (let i = items.length - 1; i >= 0; i--) {
     const it = items[i];
     const b = it.bbox;
     if (mx < b[0][0] || mx > b[1][0] || my < b[0][1] || my > b[1][1]) continue;
-    if (ctx.isPointInPath(it.path2d, mx, my)) return it.code;
+    if (ctx.isPointInPath(it.path2d, mx, my)) { _hitCode = it.code; break; }
   }
+  ctx.restore();
+  if (_hitCode) return _hitCode;
   return null;
 }
 
@@ -5093,6 +5265,14 @@ function setDossierCollapsed(collapsed) {
     reopen.style.display = collapsed ? "block" : "none";
   } else {
     reopen.style.display = "none";
+    if (collapsed) {
+      p.classList.remove("sheet-expanded", "sheet-open");
+      p.classList.add("mobile-sheet-hidden");
+      state.sheetState = "collapsed";
+    } else {
+      p.classList.remove("mobile-sheet-hidden");
+    }
+    if (typeof window.syncMobileNavV32 === "function") window.syncMobileNavV32();
   }
   setupProjection();
   scheduleDraw();
@@ -7439,12 +7619,23 @@ function bindEvents() {
     else endTour();
   };
 
-  // Mobile sheet cycle
+  // Mobile sheet clean 2-state toggle (collapsed <-> expanded)
   document.getElementById("mobile-sheet-bar").onclick = () => {
     const p = document.getElementById("dossier-panel");
-    if (state.sheetState === "mid") { state.sheetState = "expanded"; p.classList.add("sheet-expanded"); p.classList.remove("sheet-collapsed"); }
-    else if (state.sheetState === "expanded") { state.sheetState = "collapsed"; p.classList.remove("sheet-expanded"); p.classList.add("sheet-collapsed"); }
-    else { state.sheetState = "mid"; p.classList.remove("sheet-expanded", "sheet-collapsed"); }
+    if (!p) return;
+    const isExp = p.classList.contains("sheet-expanded");
+    if (isExp) {
+      state.sheetState = "collapsed";
+      p.classList.remove("sheet-expanded", "sheet-open");
+      p.classList.add("sheet-collapsed");
+    } else {
+      state.sheetState = "expanded";
+      p.classList.remove("sheet-collapsed", "mobile-sheet-hidden", "collapsed");
+      p.classList.add("sheet-expanded", "sheet-open");
+      const leg = document.getElementById("legend-card");
+      if (leg && window.innerWidth <= 900) leg.classList.add("mobile-visible");
+    }
+    if (typeof window.syncMobileNavV32 === "function") window.syncMobileNavV32();
   };
 
   let resizeTm = null;
@@ -8894,9 +9085,12 @@ function renderM7HistoryChart() {
   });
 
   function syncMobileNavV32() {
+    const dp = document.getElementById("dossier-panel");
+    const dosExpanded = window.innerWidth <= 900 && dp && dp.classList.contains("sheet-expanded") && !dp.classList.contains("mobile-sheet-hidden");
     const activeKey = state.v32Workspace === "story" ? "story"
       : (state.v32Workspace === "audit" ? "audit"
-      : ((state.v32Workspace === "explore" || state.v32Workspace === "observatory") ? "analytics" : "map"));
+      : ((state.v32Workspace === "explore" || state.v32Workspace === "observatory") ? "analytics"
+      : (dosExpanded ? "dossier" : "map")));
     document.querySelectorAll("#mobile-nav .mnav-btn").forEach(btn => {
       const on = btn.dataset.mnav === activeKey;
       btn.classList.toggle("active", on);
@@ -8904,19 +9098,34 @@ function renderM7HistoryChart() {
       else btn.removeAttribute("aria-current");
     });
   }
+  window.syncMobileNavV32 = syncMobileNavV32;
 
   document.querySelectorAll("#mobile-nav .mnav-btn").forEach(btn => {
     btn.onclick = () => {
       const target = btn.dataset.mnav;
+      const dp = document.getElementById("dossier-panel");
       if (target === "story") switchWorkspace("story");
-      else if (target === "map") switchWorkspace("map");
-      else if (target === "analytics") switchWorkspace("explore");
+      else if (target === "map") {
+        switchWorkspace("map");
+        if (dp) {
+          dp.classList.remove("sheet-expanded", "mobile-sheet-hidden");
+          dp.classList.add("sheet-collapsed");
+          state.sheetState = "collapsed";
+        }
+        syncMobileNavV32();
+      } else if (target === "analytics") switchWorkspace("explore");
       else if (target === "audit") switchWorkspace("audit");
       else if (target === "dossier") {
         switchWorkspace("map");
         if (typeof setDossierCollapsed === "function") setDossierCollapsed(false);
-        const dp = document.getElementById("dossier-panel");
-        if (dp) { dp.classList.remove("collapsed"); dp.classList.add("sheet-open"); }
+        if (dp) {
+          dp.classList.remove("collapsed", "sheet-collapsed", "mobile-sheet-hidden");
+          dp.classList.add("sheet-expanded", "sheet-open");
+          state.sheetState = "expanded";
+        }
+        const leg = document.getElementById("legend-card");
+        if (leg && window.innerWidth <= 900) leg.classList.add("mobile-visible");
+        syncMobileNavV32();
       }
     };
   });
@@ -8940,6 +9149,7 @@ function renderM7HistoryChart() {
 
   // Sync v32 translations when FR/AR language button is clicked
   function syncV32Language() {
+    window.syncV32Language = syncV32Language;
     const ar = state.lang === "ar";
     const mapTxt = {
       "ws-mode-story": ar ? "السرد" : "Récit",
@@ -8960,6 +9170,10 @@ function renderM7HistoryChart() {
     });
     const mnavAr = { story: "السرد", map: "الخريطة", dossier: "الملف", analytics: "تحليل", audit: "تدقيق" };
     const mnavFr = { story: "Récit", map: "Carte", dossier: "Dossier", analytics: "Analyse", audit: "Audit" };
+    const _msDos = document.querySelector('#mobile-sheet-tabs .ms-tab[data-mtab="dossier"]');
+    const _msLeg = document.querySelector('#mobile-sheet-tabs .ms-tab[data-mtab="legend"]');
+    if (_msDos) _msDos.textContent = ar ? "الملف" : "Dossier";
+    if (_msLeg) _msLeg.textContent = ar ? "المفتاح" : "Légende";
     document.querySelectorAll("#mobile-nav .mnav-btn").forEach(b => {
       const sp = b.querySelector("span");
       if (sp) sp.textContent = ar ? (mnavAr[b.dataset.mnav] || sp.textContent) : (mnavFr[b.dataset.mnav] || sp.textContent);
@@ -9271,6 +9485,147 @@ function renderM7HistoryChart() {
   if (state.theme === "dark" && typeof applyTheme === "function") applyTheme("dark");
   if (typeof updateFilterBadge === "function") updateFilterBadge();
   syncExpandLabel();
+})();
+
+
+(function() {
+  // M22: Move .scale-seg into #mobile-dim-chips on mobile (<=900px) and restore to #topbar on desktop
+  const scaleSeg = document.querySelector(".scale-seg");
+  const topbar = document.getElementById("topbar");
+  const mobileChips = document.getElementById("mobile-dim-chips");
+  let scaleDesktopAnchor = scaleSeg ? scaleSeg.nextSibling : null;
+  let scaleDesktopParent = scaleSeg ? scaleSeg.parentNode : null;
+
+  function syncMobileScalePlacement() {
+    if (!scaleSeg || !mobileChips || !scaleDesktopParent) return;
+    if (window.innerWidth <= 900) {
+      if (scaleSeg.parentNode !== mobileChips) {
+        mobileChips.insertBefore(scaleSeg, mobileChips.firstChild);
+      }
+    } else {
+      if (scaleSeg.parentNode !== scaleDesktopParent) {
+        if (scaleDesktopAnchor && scaleDesktopAnchor.parentNode === scaleDesktopParent) {
+          scaleDesktopParent.insertBefore(scaleSeg, scaleDesktopAnchor);
+        } else {
+          scaleDesktopParent.appendChild(scaleSeg);
+        }
+      }
+    }
+  }
+  syncMobileScalePlacement();
+  window.addEventListener("resize", syncMobileScalePlacement);
+
+  // M24: Mobile #btn-close-dossier cleanly dismisses mobile sheet & syncs #mobile-nav back to 'map'
+  const origSetDossierCollapsed = window.setDossierCollapsed;
+  window.setDossierCollapsed = function(collapsed) {
+    if (typeof origSetDossierCollapsed === "function") origSetDossierCollapsed(collapsed);
+    if (window.innerWidth <= 900) {
+      const dp = document.getElementById("dossier-panel");
+      if (dp) {
+        if (collapsed) {
+          dp.classList.remove("sheet-expanded", "sheet-open");
+          dp.classList.add("mobile-sheet-hidden");
+        } else {
+          dp.classList.remove("mobile-sheet-hidden");
+        }
+      }
+      if (typeof window.syncMobileNavV32 === "function") window.syncMobileNavV32();
+    }
+  };
+  document.addEventListener("click", (ev) => {
+    if (ev.target && ev.target.closest && ev.target.closest("#btn-close-dossier")) {
+      if (typeof setDossierCollapsed === "function") setDossierCollapsed(true);
+      if (window.innerWidth <= 900) {
+        const dp = document.getElementById("dossier-panel");
+        if (dp) {
+          dp.classList.remove("sheet-expanded", "sheet-open");
+          dp.classList.add("mobile-sheet-hidden");
+          state.sheetState = "collapsed";
+        }
+        if (typeof window.syncMobileNavV32 === "function") window.syncMobileNavV32();
+      }
+    }
+  });
+
+  // M23: Ensure #legend-card is mounted & visible inside expanded mobile Dossier
+  const origRenderDossier = window.renderDossier;
+  if (typeof origRenderDossier === "function") {
+    window.renderDossier = function() {
+      origRenderDossier.apply(this, arguments);
+      if (window.innerWidth <= 900) {
+        const dp = document.getElementById("dossier-panel");
+        const leg = document.getElementById("legend-card");
+        if (dp && leg && dp.classList.contains("sheet-expanded")) {
+          leg.classList.add("mobile-visible");
+        }
+      }
+    };
+  }
+
+  // M25: Native touch-tap selection on #map-canvas (d3.zoom prevents synthetic click on real touch devices!)
+  const mapCanvas = document.getElementById("map-canvas");
+  if (mapCanvas) {
+    let tapStart = null;
+    mapCanvas.addEventListener("touchstart", (ev) => {
+      if (ev.touches && ev.touches.length === 1) {
+        const t = ev.touches[0];
+        tapStart = { x: t.clientX, y: t.clientY, ts: Date.now() };
+      } else {
+        tapStart = null;
+      }
+    }, { passive: true, capture: true });
+
+    mapCanvas.addEventListener("touchend", (ev) => {
+      if (!tapStart || !ev.changedTouches || ev.changedTouches.length !== 1) return;
+      const t = ev.changedTouches[0];
+      const dt = Date.now() - tapStart.ts;
+      const dist = Math.hypot(t.clientX - tapStart.x, t.clientY - tapStart.y);
+      tapStart = null;
+      if (dt > 420 || dist > 14) return;
+      const rect = mapCanvas.getBoundingClientRect();
+      const mx = t.clientX - rect.left;
+      const my = t.clientY - rect.top;
+      if (typeof hitTestPoi === "function") {
+        const poiIdx = hitTestPoi(mx, my);
+        if (poiIdx >= 0 && typeof openPoiInspector === "function") {
+          openPoiInspector(poiIdx);
+          return;
+        }
+      }
+      if (typeof hitTest === "function") {
+        const code = hitTest(mx, my);
+        if (code && typeof selectTerritory === "function") {
+          selectTerritory(code);
+          if (window.innerWidth <= 900) {
+            const dp = document.getElementById("dossier-panel");
+            if (dp) {
+              dp.classList.remove("mobile-sheet-hidden");
+              if (!dp.classList.contains("sheet-expanded")) dp.classList.add("sheet-collapsed");
+            }
+            const item = (state.mode === "regions" ? REGIONS_DATA : PROV_LIST).find(d => d.code === code);
+            const nm = item ? (typeof _arTerrName === "function" && state.lang === "ar" ? _arTerrName(item.name) : item.name) : code;
+            if (typeof showToast === "function") {
+              showToast(state.lang === "ar" ? (nm + " — اضغط على الملف للتفاصيل") : (nm + " — touchez Dossier"));
+            }
+          }
+        }
+      }
+    }, { passive: true, capture: true });
+  }
+  // S080: Deep-link hash boot sync for lang=ar (RTL) & t=dark
+  setTimeout(() => {
+    if (state.lang === "ar") {
+      document.documentElement.dir = "rtl";
+      document.documentElement.lang = "ar";
+      if (typeof applyLang === "function") applyLang();
+      if (typeof window.syncV32Language === "function") window.syncV32Language();
+    }
+    if (state.theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", "#0B1622");
+    }
+  }, 60);
 })();
 
 
